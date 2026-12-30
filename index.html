@@ -119,6 +119,8 @@ textarea{display:block;min-height:88px;padding:12px 16px;border-color:var(--line
 .pics figure{position:relative;flex:none;margin:0;width:82%;height:220px;border-radius:var(--r);overflow:hidden;background:#efebdb;scroll-snap-align:center}.pics figure:only-child{width:100%}
 .pics img{display:block;width:100%;height:100%;object-fit:cover}
 .pics button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:13px;background:rgb(40 38 34/.62);color:#fff}
+.pics .mv{top:auto;bottom:8px;width:48px;padding:0;font-size:17px;text-align:center}.pics .mv.b{right:auto;left:8px}
+.pics .no{position:absolute;left:8px;top:8px;padding:4px 10px;border-radius:10px;font-size:12px;background:rgb(40 38 34/.62);color:#fff}
 .add{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
 .add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.add:focus-within{outline:2px solid var(--ink);outline-offset:3px}
 footer{padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:12px;color:var(--sub)}footer p{margin-bottom:8px}
@@ -388,8 +390,9 @@ function pics(p) {
   }
   return mine.get(p.id) || [];
 }
-const picBox = p => { const l = pics(p), wait = mine.get(p.id) === null; return (wait ? '<div class="photo"></div>' : l.length ? `<div class="pics">${l.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(p.name)}の写真 ${i + 1}"><button type="button" data-del="${esc(x.id)}">消す</button></figure>`).join('')}</div>` : photo(look(p), p)); };
-const addBox = p => { const l = mine.get(p.id); return (l !== null && (l || []).length < 4 && !(p.pics && !l) ? `<label class="add"><span>写真を追加</span><input type="file" accept="image/*" aria-label="写真を追加"></label>` : ''); };
+const picBox = p => { const l = pics(p), wait = mine.get(p.id) === null; return (wait ? '<div class="photo"></div>' : l.length ? `<div class="pics">${l.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(p.name)}の写真 ${i + 1}"><button type="button" data-del="${esc(x.id)}">消す</button>${l.length > 1 ? `<span class="no">${i ? i + 1 : '表紙'}</span>${i ? `<button type="button" class="mv b" data-mv="-1" data-pic="${esc(x.id)}" aria-label="この写真を前へ">←</button>` : ''}${i < l.length - 1 ? `<button type="button" class="mv" data-mv="1" data-pic="${esc(x.id)}" aria-label="この写真を後ろへ">→</button>` : ''}` : ''}</figure>`).join('')}</div>` : photo(look(p), p)); };
+const PICS = 4; // 1軒に置ける枚数（Code.gs の PIC_PER_SHOP と同じ）
+const addBox = p => { const l = mine.get(p.id); return (l !== null && (l || []).length < PICS && !(p.pics && !l) ? `<label class="add"><span>写真を追加（あと${PICS - (l || []).length}枚）</span><input type="file" accept="image/*" multiple aria-label="写真を追加"></label>` : ''); };
 const drawPics = p => { if (openId === p.id && $('look')) { $('look').innerHTML = picBox(p); $('add').innerHTML = addBox(p); } };
 /* 長い辺900pxのJPEGに縮める。描き直すので、撮影場所などの情報は残らない */
 async function shrink(file) {
@@ -403,17 +406,48 @@ async function shrink(file) {
     return out;
   } finally { URL.revokeObjectURL(url); }
 }
+/* 選んだ写真を1枚ずつ順番に保存する。1枚失敗しても、保存できたぶんは残す */
 async function addPic(p, input) {
-  const label = input.parentElement.firstElementChild, file = input.files[0]; if (!file) return;
-  edits++; input.disabled = true; label.textContent = '保存しています…';
-  let note = '';
-  try {
-    let src; try { src = await shrink(file); } catch (e) { throw new Error('この写真は読み込めませんでした'); }
-    const id = await call('addPhoto', p.id, src);
-    mine.set(p.id, [...(mine.get(p.id) || []), { id, src }]); p.pics = mine.get(p.id).length; render();
-  } catch (e) { note = (e && e.message || '保存できませんでした') + '。もう一度お試しください。'; }
+  const label = input.parentElement.firstElementChild, all = [...input.files], files = all.slice(0, PICS - (mine.get(p.id) || []).length); if (!files.length) return;
+  edits++; input.disabled = true;
+  let done = 0, bad = 0, why = '';
+  for (const [i, file] of files.entries()) {
+    label.textContent = '保存しています…' + (files.length > 1 ? `${i + 1}/${files.length}枚` : '');
+    let src; try { src = await shrink(file); } catch (e) { bad++; continue; }
+    try {
+      const id = await call('addPhoto', p.id, src);
+      mine.set(p.id, [...(mine.get(p.id) || []), { id, src }]); p.pics = mine.get(p.id).length; done++; render();
+      if (openId === p.id && $('look')) $('look').innerHTML = picBox(p);
+    } catch (e) { why = e && e.message || '通信できませんでした'; break; }
+  }
   drawPics(p);
+  const left = files.length - done - bad;
+  const note = [all.length > files.length ? `写真は1軒${PICS}枚までなので、${all.length - files.length}枚は追加していません。` : '', bad ? `${bad}枚は読み込めない写真でした。` : '',
+    left ? `${left}枚は保存できませんでした（${why}）。もう一度お試しください。` : ''].join('');
   if (note && openId === p.id) $('add').insertAdjacentHTML('beforeend', `<p class="warn" role="alert" style="margin-top:8px">${esc(note)}</p>`);
+}
+/* 写真の順番。画面はすぐ入れ替え、保存は1つずつ。続けて押したときは最後の並びを保存する */
+const ordering = new Map(); // 店のid → 最後に保存できている並び
+async function movePic(p, b) {
+  const l = [...(mine.get(p.id) || [])], i = l.findIndex(x => x.id === b.dataset.pic), j = i + Number(b.dataset.mv);
+  if (i < 0 || !l[j]) return;
+  const before = l.map(x => x.id); [l[i], l[j]] = [l[j], l[i]];
+  const show = v => { mine.set(p.id, v); render(); drawPics(p); };
+  edits++; show(l);
+  if (openId === p.id) { const box = $('look').querySelector('.pics'), f = box.children[j]; box.scrollLeft = f.offsetLeft - (box.clientWidth - f.offsetWidth) / 2; const k = f.querySelector(`[data-mv="${b.dataset.mv}"]`) || f.querySelector('[data-mv]'); k.focus({ preventScroll: true }); }
+  if (ordering.has(p.id)) return;
+  ordering.set(p.id, before);
+  try {
+    for (let sent = '';;) {
+      const now = (mine.get(p.id) || []).map(x => x.id); if (now.join() === sent) break;
+      await call('orderPhotos', p.id, now); sent = now.join(); ordering.set(p.id, now);
+    }
+  } catch (e) {
+    const ok = ordering.get(p.id), at = x => (ok.indexOf(x.id) + 1) || 99;
+    show([...(mine.get(p.id) || [])].sort((a, c) => at(a) - at(c)));
+    if (openId === p.id) $('add').insertAdjacentHTML('beforeend', '<p class="warn" role="alert" style="margin-top:8px">順番を保存できませんでした。もう一度お試しください。</p>');
+  }
+  ordering.delete(p.id);
 }
 async function delPic(p, b) {
   if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '本当に消す'; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = '消す'; } }, 4000); return; }
@@ -590,6 +624,7 @@ $('shop').addEventListener('change', e => { if (e.target.type === 'file') addPic
 $('shop').addEventListener('click', e => {
   const x = e.target.closest('[data-del]'), t = e.target.closest('[data-tag]');
   if (x) return delPic(P.find(p => p.id === openId), x);
+  const v = e.target.closest('[data-mv]'); if (v) return movePic(P.find(p => p.id === openId), v);
   if (t) {
     const p = P.find(p => p.id === openId), v = t.dataset.tag, has = tagsOf(p); flush();
     save(p, { tags: TAGS.filter(y => y === v ? !has.includes(y) : has.includes(y)).join(',') });
