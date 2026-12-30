@@ -27,14 +27,17 @@ a{color:inherit}h1,h2,h3,p,dl,dd{margin:0}
 .wrap{max-width:680px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;margin-top:env(safe-area-inset-top)}
 h1{line-height:0}.logo{width:34px;height:32px;fill:var(--ink)}.logo circle+circle{fill:var(--dot)}
-#qBtn{width:44px;height:44px;margin-left:-11px;display:grid;place-items:center}#qBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round}
 #refresh{justify-self:end;min-height:44px;font-size:12px;font-weight:500}
 input,textarea{width:100%;border:1px solid var(--ink);border-radius:var(--r);background:none;-webkit-appearance:none}
 input{height:50px;padding:0 16px}input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
-#q{margin-bottom:10px}
+.find{display:flex;align-items:center;padding-left:14px}.find svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round}
+.find input{flex:1;height:48px;border:0;outline:0;padding:0 12px 0 10px}.find input::-webkit-search-cancel-button{display:none}
+.find:focus-within{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r)}
+#qx{flex:none;min-height:48px;padding:0 16px;font-size:13px}
+#wide{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}#wide button{min-height:32px;color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 #msg{margin-bottom:12px;font-size:13px;color:var(--sub)}
 /* 場所と距離の枠 */
-.box{display:flex;border:1px solid var(--ink);border-radius:var(--r)}
+.frame{border:1px solid var(--ink);border-radius:var(--r)}.box{display:flex;border-bottom:1px solid var(--ink)}
 .box>*{position:relative;display:flex;align-items:center;gap:14px;min-height:50px;padding:0 16px;font-size:16px;font-weight:500;white-space:nowrap}
 .box>:first-child{flex:1;justify-content:space-between}.box>:first-child span{overflow:hidden;text-overflow:ellipsis}
 .box>:not(:first-child){border-left:1px solid var(--ink)}
@@ -124,16 +127,16 @@ footer{padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:12p
 <body>
 <header class="wrap">
   <div class="top">
-    <button id="qBtn" type="button" aria-label="店名で探す" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    <span></span>
     <h1><svg class="logo" viewBox="22 23 56 53" role="img" aria-label="yori"><circle cx="44" cy="45" r="21"/><circle cx="68.6" cy="66.2" r="8"/></svg></h1>
     <button id="refresh" type="button">更新</button>
   </div>
-  <input id="q" type="search" placeholder="店名・住所・メモで探す" aria-label="店名・住所・メモで探す" autocomplete="off" hidden>
   <p id="msg" role="status" hidden></p>
 </header>
 <main class="wrap">
-  <div class="box"><button type="button" class="v" id="placeBtn"><span>場所を選ぶ</span></button><button type="button" id="hereBtn">今いる場所</button>
+  <div class="frame"><div class="box"><button type="button" class="v" id="placeBtn"><span>場所を選ぶ</span></button><button type="button" id="hereBtn">今いる場所</button>
     <div class="pick v" id="kmPick" hidden><span id="kmNow"></span><select id="kmSel" aria-label="距離"></select></div></div>
+    <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="店名・料理・町名・タグ" aria-label="キーワードで探す" autocomplete="off" autocorrect="off" enterkeyhint="search"><button type="button" id="qx" hidden>消す</button></div></div>
   <div id="rail" role="group" aria-label="ジャンル" hidden></div>
   <section id="next1" aria-label="おすすめ" hidden></section>
   <div class="bar" id="bar"><b id="count"></b>
@@ -147,6 +150,7 @@ footer{padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:12p
       <option value="cnt">口コミが多い順</option>
     </select></div>
   </div>
+  <p id="wide" hidden></p>
   <ul id="list"></ul>
   <button id="next" type="button" hidden>もっと見る</button>
 </main>
@@ -278,12 +282,19 @@ const SORT = {
   near: (a, b) => a._d - b._d,
   cnt: (a, b) => (b.cnt || 0) - (a.cnt || 0),
 };
-function base() { // ジャンル以外のしぼり込み
-  const q = $('q').value.trim().toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean), f = S.flags;
+const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+const SAME = ['寿司 鮨 すし 鮓', '焼肉 焼き肉 やきにく', '焼鳥 焼き鳥 やきとり', 'ラーメン 中華そば 拉麺', '蕎麦 そば', '餃子 ぎょうざ ぎょーざ', 'コーヒー 珈琲 coffee', 'カフェ 喫茶 cafe café', '居酒屋 酒場 飲み屋', 'ピザ ピッツァ ピッツェリア pizza',
+  'イタリアン イタリア', 'フレンチ フランス ビストロ', '中華 中国料理', '和食 日本料理', 'パン屋 ベーカリー ブーランジェリー bakery', 'ケーキ スイーツ ペーストリー パティスリー', 'アイス ジェラート', 'カレー curry', 'ハンバーガー バーガー burger',
+  'とんかつ 豚カツ', 'うなぎ 鰻', 'ステーキ steak', 'ワイン wine', '台湾 taiwan', 'お好み焼き お好み焼', 'もつ鍋 もつ ホルモン'].map(x => fold(x).split(' '));
+const keys = t => fold(t).split(/\s+/).filter(Boolean).map(w => SAME.find(g => g.includes(w)) || [w]);
+// 「バー」だけは、ハンバーガーなどに当たらないようにする
+const has = (t, w) => w === 'ばー' || w === 'bar' ? /(^|[^ん])ばー(?![がべぐ])|(^|[^a-z])bar(?![a-z])/.test(t) : t.includes(w);
+function base(anywhere) { // ジャンル以外のしぼり込み
+  const q = keys($('q').value), f = S.flags;
   return P.filter(p => {
     p._s = state({ ...p, ...live(p) });
     p._d = origin && S.where !== 'all' ? dist(p) : null;
-    if (S.where !== 'all' && (!origin || p._d > S.km)) return false;
+    if (!anywhere && S.where !== 'all' && (!origin || p._d > S.km)) return false;
     if (p.status === 'closed' && !f.shut) return false;
     if (f.fav && !p.fav) return false;
     if (f.todo && p.visited) return false;
@@ -291,7 +302,9 @@ function base() { // ジャンル以外のしぼり込み
     if (S.by && p.by !== S.by) return false;
     const mine = tagsOf(p);
     if (!S.tags.every(t => mine.includes(t))) return false;
-    return q.every(w => p._t.includes(w) || mine.some(t => t.includes(w)));
+    if (!q.length) return true;
+    const t = p._t + ' ' + fold([p.memo, ...mine, p.fav && 'お気に入り', p.visited && '行った'].filter(Boolean).join(' '));
+    return q.every(g => g.some(w => has(t, w)));
   });
 }
 function chips(el, items) {
@@ -337,6 +350,10 @@ function render() {
   suggest(list);
   $('bar').hidden = !ready;
   $('count').textContent = list.length + '軒';
+  const typed = $('q').value.trim(), more = typed && S.where !== 'all' && origin ? base(true).filter(p => S.cat ? p._c === S.cat : !NOT_MEAL.includes(p._c)).length : 0;
+  $('qx').hidden = !typed;
+  $('wide').hidden = more <= list.length;
+  $('wide').innerHTML = more > list.length ? `すべての場所では${more}軒　<button type="button" data-fix="all">場所を外して見る</button>` : '';
   $('list').innerHTML = list.slice(0, shown).map(card).join('') || (ready ? nothing(on) : '');
   $('next').hidden = list.length <= shown;
   $('next').textContent = 'もっと見る（残り' + (list.length - shown) + '軒）';
@@ -344,7 +361,7 @@ function render() {
 /* 0軒のときは、次にできることをボタンで出す */
 function nothing(on) {
   const wider = S.where !== 'all' && KMS.find(k => k > S.km);
-  return `<li class="empty">条件に合うお店がありません<div class="fix">${wider ? `<button type="button" class="chip" data-fix="km" data-v="${wider}">${kmName(wider)}に広げる</button>` : ''}${S.cat ? '<button type="button" class="chip" data-fix="cat">ジャンルを外す</button>' : ''}${on ? '<button type="button" class="chip" data-fix="flags">条件を外す</button>' : ''}</div></li>`;
+  return `<li class="empty">条件に合うお店がありません<div class="fix">${wider ? `<button type="button" class="chip" data-fix="km" data-v="${wider}">${kmName(wider)}に広げる</button>` : ''}${S.cat ? '<button type="button" class="chip" data-fix="cat">ジャンルを外す</button>' : ''}${$('q').value.trim() ? '<button type="button" class="chip" data-fix="q">キーワードを消す</button>' : ''}${on ? '<button type="button" class="chip" data-fix="flags">条件を外す</button>' : ''}</div></li>`;
 }
 
 /* 写真と「強み」：見る店のぶんだけ取りに行き、開いている間だけ覚えておく */
@@ -484,10 +501,8 @@ $('kmSel').innerHTML = KMS.map(k => `<option value="${k}">${kmName(k)}</option>`
 $('kmSel').addEventListener('change', e => { S.km = Number(e.target.value); again(); });
 $('next1').addEventListener('scroll', dash, true); addEventListener('resize', dash);
 document.querySelectorAll('.x-go').forEach(b => b.addEventListener('click', () => scrollTo(0, 0)));
-$('qBtn').addEventListener('click', () => {
-  const h = $('q').hidden = !$('q').hidden; $('qBtn').setAttribute('aria-expanded', !h);
-  if (h) { if ($('q').value) { $('q').value = ''; again(); } } else $('q').focus();
-});
+$('qx').addEventListener('click', () => { $('q').value = ''; again(); $('q').focus(); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) $('q').blur(); });
 $('q').addEventListener('input', again);
 $('sort').addEventListener('change', e => { S.sort = e.target.value; again(); });
 $('next').addEventListener('click', () => { shown += 60; render(); });
@@ -510,7 +525,7 @@ onChip('where', v => {
 document.querySelector('main').addEventListener('click', e => {
   const b = e.target.closest('[data-shop]'), f = e.target.closest('[data-fix]');
   if (b) { openId = b.dataset.shop; detail(); open('dShop'); }
-  if (f) { if (f.dataset.fix === 'km') S.km = Number(f.dataset.v); if (f.dataset.fix === 'cat') S.cat = ''; if (f.dataset.fix === 'flags') { S.flags = {}; S.by = ''; S.tags = []; } again(); }
+  if (f) { if (f.dataset.fix === 'km') S.km = Number(f.dataset.v); if (f.dataset.fix === 'cat') S.cat = ''; if (f.dataset.fix === 'q') $('q').value = ''; if (f.dataset.fix === 'all') { S.where = 'all'; origin = null; ask++; asking = false; } if (f.dataset.fix === 'flags') { S.flags = {}; S.by = ''; S.tags = []; } again(); }
 });
 
 let ask = 0;
@@ -595,7 +610,7 @@ const typing = () => document.activeElement && document.activeElement.tagName ==
 function take(json) {
   const d = JSON.parse(json);
   hasApi = d.hasApi; $("note").hidden = !hasApi; $("gList").hidden = !d.listUrl; $("gList").href = d.listUrl || ""; syncedAt = d.syncedAt;
-  P = d.places.map(p => ({ ...p, _c: catOf(p), _t: [p.name, p.addr, p.type, p.memo, p.note].join(' ').toLowerCase().normalize('NFKC') }));
+  P = d.places.map(p => ({ ...p, _c: catOf(p), _t: fold([p.name, p.addr, p.type, catOf(p), p.note].join(' ')) }));
   const t = new Date(syncedAt * 1000);
   $('sync').textContent = `リスト${P.length}か所・${t.getMonth() + 1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')} 更新`;
   render();
