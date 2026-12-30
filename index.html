@@ -10,6 +10,32 @@
 <meta name="apple-mobile-web-app-title" content="yori">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<meta name="yori-version" content="8ff870904d">
+<script>
+(() => {
+  const ver = document.querySelector('meta[name=yori-version]').content, get = window.fetch.bind(window);
+  let saving = 0, last = 0, next = '';
+  window.fetch = (...a) => { saving++; return get(...a).finally(() => { saving--; }); };
+  const go = () => {
+    const el = document.activeElement;
+    if (!next || saving || document.hidden || document.querySelector('dialog[open]') || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName))) return;
+    try { if (sessionStorage.getItem('yoriTried') === next) return; sessionStorage.setItem('yoriTried', next); } catch (e) { return; }
+    location.replace(location.pathname + '?v=' + next + location.hash);
+  };
+  const check = async () => {
+    if (document.hidden || Date.now() - last < 20000) return go();
+    last = Date.now();
+    try {
+      const r = await get(location.pathname + '?check=' + last, { cache: 'no-store' }), m = r.ok && /name="yori-version" content="([0-9a-f]+)"/.exec(await r.text());
+      next = m && m[1] !== ver ? m[1] : '';
+    } catch (e) {}
+    go();
+  };
+  addEventListener('load', check); addEventListener('pageshow', check); document.addEventListener('visibilitychange', check);
+  document.addEventListener('close', () => setTimeout(go, 600), true);
+  setInterval(go, 3000);
+})();
+</script>
 <base target="_blank">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&display=swap">
