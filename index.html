@@ -457,14 +457,28 @@ async function delPic(p, b) {
 }
 
 /* よそのサイトで雰囲気を見る：店名と市区町村で検索した画面を開く */
-const words = p => { const m = /(?:都|道|府|県)([^\d０-９]*?[市区町村])/.exec(p.addr); return encodeURIComponent(p.name + (m ? ' ' + m[1] : '')); };
+const words = p => { const c = place(p).city; return encodeURIComponent(p.name + (c ? ' ' + c : '')); };
 const picUrl = p => 'https://www.google.com/search?udm=2&q=' + words(p);
 // Instagram の検索ページは、iPhone だとアプリが開くだけになるので、Google で店のアカウントを探す
 const instaUrl = p => 'https://www.google.com/search?q=' + words(p) + '%20Instagram';
 const peek = p => `<div class="links"><a href="${esc(picUrl(p))}">写真</a><a href="${esc(instaUrl(p))}">Instagram</a><a href="https://tabelog.com/rstLst/?sk=${encodeURIComponent(p.name)}">食べログ</a></div>`;
 
 /* おすすめ：まだ行っていない → 点数と口コミ数、の順に5軒。横にめくれる */
-const town = p => { const m = /[区市町村]([^\d０-９]+)/.exec(p.addr || ''); return m ? m[1].trim().slice(0, 8) : ''; };
+/* 住所から市区町村と町名を取り出す。「東中野 中野区 東京都」のような逆順の住所も読む */
+const PREF = /東京都|北海道|京都府|大阪府|[一-龥]{2,3}県/;
+function place(p) {
+  const a = p.addr || '', m = PREF.exec(a); if (!m) return { city: '', town: '' };
+  let r = a.slice(m.index + m[0].length).trim();
+  if (!/^[^\d０-９\s]*[市区町村]/.test(r)) { // 逆順：都道府県の手前を、うしろから順につなぐ
+    r = '';
+    for (const t of a.slice(0, m.index).trim().split(/[\s,、]+/).reverse()) { if (!t || /[\d０-９]/.test(t)) break; r += t; if (!/[市区郡町村]$/.test(t)) break; }
+  }
+  const c = /^(?:[^\d０-９市区]{1,5}区|(?:市川|市原|四日市|廿日市|野々市|[^\d０-９市]+)市|[^\d０-９市区]+?郡[^\d０-９]+?[町村]|[^\d０-９市区]+?[町村])/.exec(r);
+  if (!c) return { city: '', town: '' };
+  const t = /^[^\d０-９]*/.exec(r.slice(c[0].length))[0].trim();
+  return { city: c[0], town: t.slice(0, 8) || c[0] };
+}
+const town = p => place(p).town;
 const kindRow = p => `<div class="kind"><span>${esc(p.type || p._c)}</span><span>${esc(town(p))}</span></div>`;
 const dl = a => '<dl>' + a.filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('') + '</dl>';
 const point = p => now(p).rating ? Number(now(p).rating).toFixed(1) : '', voices = p => now(p).cnt ? Number(now(p).cnt).toLocaleString() + '件' : '';
