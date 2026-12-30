@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>yori</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf7f0">
+<meta name="apple-mobile-web-app-title" content="yori">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+:root{color-scheme:only light;--bg:#faf7f0;--soft:#efeae0;--ink:#1a1a1a;--sub:#645e56;--line:#dcd5c8;--main:#1a1a1a;--on:#fff;--dot:#e2472b;--warn:#b5341b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit;font-size:16px}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none}
+:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+.wrap{max-width:680px;margin:auto;padding-inline:max(24px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:calc(18px + env(safe-area-inset-top))}
+h1{margin:0;line-height:0}
+.logo{width:36px;height:34px;fill:var(--main)}
+.logo circle+circle{fill:var(--dot)}
+#refresh{min-height:44px;padding:0 0 0 16px;font-size:14px;color:var(--sub)}
+.icon{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.right{display:flex;align-items:center}
+#refresh{padding:0 0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--soft);font-size:15px}
+.chip small{margin-left:6px;font-size:13px;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--main);color:var(--on);font-weight:500}
+.chip[aria-pressed=true] small{color:inherit}
+input{width:100%;height:48px;border:0;border-radius:24px;padding:0 20px;background:var(--soft);-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
+#q{margin-top:10px}
+#msg{margin:12px 0 0;font-size:14px;color:var(--sub)}
+#next1{padding:26px 0 4px}
+#next1 small{font-size:14px;color:var(--sub)}
+#next1 h2{font-size:27px;line-height:1.3;font-weight:500;margin:4px 0 6px;overflow-wrap:anywhere;text-wrap:balance}
+#next1 h2 button{padding:0;font:inherit;text-align:left}
+#next1 p{margin:2px 0}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go a,.go button,.wide{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;text-decoration:none;font-weight:500;background:var(--main);color:var(--on)}
+.go .sub{background:var(--soft);color:var(--ink);font-weight:400}
+.go .chip{padding:0 15px;font-weight:400;background:var(--soft);color:var(--ink);white-space:nowrap}
+.go .chip[aria-pressed=true]{font-weight:500;background:var(--main);color:var(--on)}
+#shop .go{gap:8px}#shop .go a{padding:0 18px;white-space:nowrap}
+.meta{font-size:14px;color:var(--sub)}
+.photo{position:relative;height:156px;margin:0 0 14px;border-radius:20px;overflow:hidden;background:var(--soft)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo span{position:absolute;right:10px;bottom:8px;padding:1px 8px;border-radius:10px;font-size:12px;background:rgb(0 0 0/.55);color:#fff}
+#next1 .say,.say{margin:10px 0 0;font-size:16px;line-height:1.6}
+#next1 .say{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#next1 .src,.more .src{font-size:12px;color:var(--sub)}.src a{color:inherit}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:7px;vertical-align:1px}
+.warn{color:var(--warn)}.warn .dot{background:none;box-shadow:inset 0 0 0 2px var(--dot)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0}
+.bar b{font-weight:500;font-size:18px;white-space:nowrap}
+.bar select{min-height:44px;border:0;background-color:transparent;padding:0 18px 0 0;font-size:15px;text-align:right;appearance:none;-webkit-appearance:none;max-width:100%;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(-45deg,transparent 50%,var(--sub) 50%);background-size:5px 5px;background-position:right 5px center,right 0 center;background-repeat:no-repeat}
+select option{background:var(--bg);color:var(--ink)}
+ul{list-style:none;margin:8px 0 0;padding:0}
+.shop{display:flex;align-items:baseline;gap:16px;width:100%;text-align:left;padding:15px 0}
+#list li{border-top:1px solid var(--line)}#list li:last-child{border-bottom:1px solid var(--line)}
+.shop>span:first-child{flex:1}
+.name{display:block;font-weight:500;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.shop .meta{display:block;margin-top:2px}
+.shop .cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{font:500 21px/1 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.more p{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
+.more table{font-size:15px;border-collapse:collapse;margin:14px 0}
+.more td{padding:2px 18px 2px 0;vertical-align:top}
+.more .today{font-weight:500}
+.track{height:4px;border-radius:2px;background:var(--line);margin:12px 0;max-width:260px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--dot)}
+textarea{width:100%;min-height:76px;border:0;border-radius:16px;padding:12px 16px;background:var(--soft);resize:vertical;display:block}
+#next{display:block;width:100%;min-height:52px;margin:20px 0;border-radius:26px;background:var(--soft)}
+.empty{padding:28px 0;color:var(--sub)}
+.empty .go{margin-top:14px}
+/* 画面下の操作バー */
+#dock{position:fixed;z-index:2;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;width:min(420px,calc(100% - 32px));background:var(--main);color:var(--on);border-radius:28px;padding:4px;box-shadow:0 6px 24px rgb(0 0 0/.22)}
+#dock button{flex:1;min-height:48px;padding:0 10px;border-radius:24px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dock button:first-child{flex:1.7;font-weight:500}
+#dock .set::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:6px;vertical-align:1px}
+/* 下から出るシート */
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.42)}
+.sheet{padding:20px 24px calc(24px + env(safe-area-inset-bottom))}
+.sheet header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.sheet h2{font-size:22px;line-height:1.35;font-weight:500;margin:6px 0 0;overflow-wrap:anywhere;outline:0}
+.sheet h3{font-size:14px;font-weight:400;color:var(--sub);margin:22px 0 8px}
+.x{flex:none;min-height:44px;padding:0;color:var(--sub);font-size:15px}
+.wide{width:100%;min-height:52px;margin-top:26px;border-radius:26px}
+.wide:disabled{opacity:.45}
+form{display:flex;gap:8px;margin-top:8px}
+form button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--soft)}
+#nearMsg{margin:10px 0 0;font-size:14px;color:var(--sub)}
+#stPick{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .24s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+.pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 14px;padding:0 24px;scrollbar-width:none}
+.pics figure{position:relative;flex:none;margin:0;width:82%;height:210px;border-radius:20px;overflow:hidden;background:var(--soft);scroll-snap-align:center}
+.pics figure:only-child{width:100%}
+.pics img{display:block;width:100%;height:100%;object-fit:cover}
+.pics button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:22px;font-size:14px;background:rgb(0 0 0/.55);color:#fff}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--soft);font-size:15px;cursor:pointer}
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.add:focus-within{outline:2px solid var(--dot);outline-offset:3px}
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.peek a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--soft);color:var(--ink);font-size:15px;text-decoration:none}
+.go a.sub{background:var(--soft);color:var(--ink);font-weight:400}
+#next1 .go{gap:8px}#next1 .go a,#next1 .go button{padding:0 18px;white-space:nowrap}
+footer{padding-block:32px calc(110px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub)}
+footer p{margin:0 0 8px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1><svg class="logo" viewBox="22 23 56 53" role="img" aria-label="yori"><circle cx="44" cy="45" r="21"/><circle cx="68.6" cy="66.2" r="8"/></svg></h1>
+    <div class="right">
+      <button class="icon" id="qBtn" type="button" aria-label="店名で探す" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <button id="refresh" type="button">更新</button>
+    </div>
+  </div>
+  <input id="q" type="search" placeholder="店名・住所・メモで探す" aria-label="店名・住所・メモで探す" autocomplete="off" hidden>
+  <p id="msg" role="status" hidden></p>
+</header>
+<main class="wrap">
+  <section id="next1" aria-label="次に行くお店" hidden></section>
+  <div class="bar" id="bar"><b id="count"></b>
+    <select id="sort" aria-label="並び順">
+      <option value="rating">点数が高い順</option>
+      <option value="trust">点数＋口コミ数</option>
+      <option value="near">近い順</option>
+      <option value="new">追加が新しい順</option>
+      <option value="old">追加が古い順</option>
+      <option value="cnt">口コミが多い順</option>
+    </select>
+  </div>
+  <ul id="list"></ul>
+  <button id="next" type="button" hidden>もっと見る</button>
+</main>
+<footer class="wrap"><p id="sync">読み込み中…</p><p id="note" hidden>営業時間は通常の曜日ごとの時間です。祝日や年末年始は、お店のGoogleマップで確認してください。</p><a id="gList" hidden>Googleマップのリストを開く</a></footer>
+
+<nav id="dock" aria-label="探し方">
+  <button type="button" data-open="dPlace" id="placeBtn">場所</button>
+  <button type="button" data-open="dCat" id="catBtn">ジャンル</button>
+  <button type="button" data-open="dFlag" id="flagBtn">条件</button>
+</nav>
+
+<dialog id="dPlace" aria-labelledby="tPlace"><div class="sheet">
+  <header><h2 id="tPlace" tabindex="-1" autofocus>どこで食べる？</h2><button type="button" class="x">閉じる</button></header>
+  <div class="chips" id="where"></div>
+  <h3>駅から</h3>
+  <form id="stForm" style="margin:0"><input id="st" placeholder="駅名（例：渋谷）" aria-label="駅名" autocomplete="off" enterkeyhint="search"><button>探す</button></form>
+  <div class="chips" id="stPick" hidden></div>
+  <p id="nearMsg" role="status"></p>
+  <div id="kmBox"><h3>距離</h3><div class="chips" id="km" role="group" aria-label="距離"></div></div>
+  <button type="button" class="wide x-go"></button>
+</div></dialog>
+
+<dialog id="dCat" aria-labelledby="tCat"><div class="sheet">
+  <header><h2 id="tCat" tabindex="-1" autofocus>何を食べる？</h2><button type="button" class="x">閉じる</button></header>
+  <div class="chips" id="cats"></div>
+</div></dialog>
+
+<dialog id="dFlag" aria-labelledby="tFlag"><div class="sheet">
+  <header><h2 id="tFlag" tabindex="-1" autofocus>条件</h2><button type="button" class="x">閉じる</button></header>
+  <div id="flags"></div>
+  <button type="button" class="wide x-go"></button>
+</div></dialog>
+
+<dialog id="dShop" aria-labelledby="tShop"><div class="sheet" id="shop"></div></dialog>
+
+<script>
+window.API_URL = 'https://script.google.com/macros/s/AKfycbxryEAzzB22v84UenkD4dvA8QFxFE2TLb_qIns2wW4_aXfY6hqsPUAP5UG0gJaPyj8J/exec';
+// 合言葉は URL の # の後ろ。# より後ろはサーバーに送られない
+const KEY = (() => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  try { if (h) localStorage.setItem('yoriKey', h); return h || localStorage.getItem('yoriKey') || ''; } catch (e) { return h; }
+})();
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const call = (fn, ...a) => window.API_URL ? fetch(window.API_URL, { method: 'POST', body: JSON.stringify({ k: KEY, fn, a }), credentials: 'omit', headers: { 'Content-Type': 'text/plain' } })
+  .then(r => r.json()).then(r => { if (r.error) throw new Error(r.error); return r.ok; }) : new Promise((ok, ng) => google.script.run.withSuccessHandler(ok).withFailureHandler(ng)[fn](KEY, ...a));
+
+/* ジャンル分け：上から順に最初に当てはまったもの */
+const CATS = [
+  ['飲食以外', /衣料|洋服|男性服|農場|アート (ギャラリー|センター)|^店舗$|陶磁器|家具|インテリア|雑貨|美容院|キッチン用品|サウナ|温泉|銭湯|ホテル|旅館|書店|オフィス|マッサージ|アロマ|図書館|アンティーク|スリフト|園芸|観葉|果樹園|土産|ギフト|生演奏|卸売|公園/],
+  ['食材・買い物', /スーパー|食料品|自然食品|ハム専門|チーズ専門|豆腐店|総菜|茶葉|マーケット|食材|米販売|青果|コンビニ|食品製造|ワイン専門|焙煎所/],
+  ['パン・スイーツ', /ベーカリー|ケーキ|ペーストリー|菓子|アイス|クレープ|チョコ|デザート|ドーナツ|パン屋|パティスリ|ジェラート|bakery/i],
+  ['カフェ', /カフェ|喫茶|コーヒー|珈琲|ティーハウス|ジュース|cafe|café|coffee/i],
+  ['ラーメン', /ラーメン|らーめん|中華そば/],
+  ['焼肉・ステーキ', /焼き肉|焼肉|牛タン|ステーキ|肉料理|バーベキュー|グリル$|鉄板焼/],
+  ['中華', /中華|中国料理|四川|点心|飲茶|台湾|ホットポット|餃子/],
+  ['イタリアン', /イタリア|ピザ|ピッツ|トラットリア|オステリア/],
+  ['フレンチ', /フランス|フレンチ|ビストロ/],
+  ['カレー・アジア', /カレー|インド|南印度|ネパール|スリランカ|パキスタン|ベンガル|ビリヤニ|タイ料理|ベトナム|アジア|シンガポール|curry/i],
+  ['韓国', /韓国/],
+  ['メキシコ・中南米', /メキシコ|タコス|ペルー|ブラジル/],
+  ['居酒屋・バー', /居酒屋|バー$|立食|酒場/],
+  ['洋食・各国', /洋食|ハンバーガー|ホットドッグ|スペイン|バスク|ギリシャ|地中海|アメリカ|ハワイ|アフリカ|エジプト|ケバブ|トルコ|ダイナー|チキンウイング/],
+  ['和食', /日本料理|和食|寿司|鮨|懐石|とんかつ|定食|焼き鳥|焼鳥|鶏料理|郷土|魚介|おでん|たこ焼|うなぎ|おばんざい|しゃぶ|すき焼|うどん|蕎麦|そば|割烹/],
+];
+const ORDER = ['和食', '中華', 'イタリアン', 'フレンチ', 'ラーメン', '焼肉・ステーキ', '居酒屋・バー', 'カフェ', 'パン・スイーツ', 'カレー・アジア', '韓国', 'メキシコ・中南米', '洋食・各国', 'その他', '食材・買い物', '飲食以外'];
+const NOT_MEAL = ['食材・買い物', '飲食以外'];
+// 種類が「レストラン」など大まかなときは、店名から推測する
+const catOf = p => { const c = (p.type && CATS.find(c => c[1].test(p.type))) || CATS.find(c => !NOT_MEAL.includes(c[0]) && c[1].test(p.name)); return c ? c[0] : (p.id.startsWith('pt_') || /^〒/.test(p.name) ? '飲食以外' : 'その他'); };
+
+const FLAGS = [['ふたりの記録', [['fav', 'お気に入り'], ['todo', 'まだ行ってない'], ['done', '行った']]], ['表示', [['shut', '閉業した店も出す']]]];
+const TAGS = ['静か', 'にぎやか', 'おしゃれ', '隠れ家', '眺めがいい', 'デート', '記念日', '友人と', 'ひとりで', '子連れ', 'カウンター', '個室'];
+const tagsOf = p => String(p.tags || '').split(',').filter(Boolean);
+const KMS = [0.5, 1, 2, 3, 5, 10, 20];
+const S = { where: 'all', km: 3, cat: '', sort: 'rating', flags: {}, tags: [], by: '', spot: null, recent: [] };
+const KEEP = ['where', 'km', 'cat', 'sort', 'spot', 'recent'];
+try { const v = JSON.parse(localStorage.getItem('yori') || '{}'); KEEP.forEach(k => { if (k in v) S[k] = v[k]; }); } catch (e) {}
+if (S.where === 'station' && !S.spot) S.where = 'all';
+const keep = () => { try { localStorage.setItem('yori', JSON.stringify(Object.fromEntries(KEEP.map(k => [k, S[k]])))); } catch (e) {} };
+
+let P = [], hasApi = false, syncedAt = 0, origin = S.where === 'station' ? S.spot : null, asking = false, trouble = '', shown = 60, openId = null, busy = false;
+
+/* ---------- 営業状態 ---------- */
+const W = 10080;
+function nowMin(p) {
+  const d = new Date(Date.now() + (p.utc === undefined ? 540 : Number(p.utc)) * 60000);
+  return d.getUTCDay() * 1440 + d.getUTCHours() * 60 + d.getUTCMinutes();
+}
+const hm = m => { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+const span = m => m < 60 ? m + '分' : Math.floor(m / 60) + '時間' + (m % 60 ? m % 60 + '分' : '');
+function state(p) {
+  if (p.status === 'closed') return { k: 'gone', t: '閉業' };
+  if (p.status === 'temp') return { k: 'gone', t: '臨時休業中' };
+  if (!p.hours || !p.hours.length) return { k: 'none' };
+  const n = nowMin(p);
+  if (p.hours[0][1] - p.hours[0][0] >= W) return { k: 'open', t: '24時間営業', left: W, since: W };
+  for (const [a, b] of p.hours) for (const x of [n, n + W]) if (x >= a && x < b) {
+    const since = x - a, left = b - x;
+    const o = { k: 'open', since, left, pct: Math.round(since / (b - a) * 100), end: hm(b) };
+    o.t = left <= 60 ? 'まもなく閉店' : since < 60 ? '開店したばかり' : '営業中';
+    o.d = o.end + 'まで（あと' + span(left) + '）';
+    o.warn = left <= 60;
+    return o;
+  }
+  const wait = Math.min(...p.hours.map(h => (h[0] - n + W) % W));
+  const at = n + wait, days = Math.floor(at / 1440) - Math.floor(n / 1440);
+  return { k: 'shut', wait, t: wait <= 60 ? 'まもなく開店' : '営業時間外',
+    d: (days === 0 ? '今日' : days === 1 ? '明日' : '日月火水木金土'[Math.floor(at / 1440) % 7] + '曜') + ' ' + hm(at) + ' 開店' };
+}
+function week(p) {
+  if (!p.hours || !p.hours.length) return '';
+  const today = Math.floor(nowMin(p) / 1440), all = p.hours[0][1] - p.hours[0][0] >= W;
+  return '<table>' + [1, 2, 3, 4, 5, 6, 0].map(d => {
+    const h = p.hours.filter(x => Math.floor(x[0] / 1440) === d).map(x => hm(x[0]) + '～' + hm(x[1])).join('、');
+    return `<tr${d === today ? ' class="today"' : ''}><td>${'日月火水木金土'[d]}</td><td>${all ? '24時間' : h || '休み'}</td></tr>`;
+  }).join('') + '</table>';
+}
+
+/* ---------- 距離 ---------- */
+function dist(p) {
+  const r = Math.PI / 180, a = Math.sin((p.lat - origin.lat) * r / 2) ** 2 + Math.cos(origin.lat * r) * Math.cos(p.lat * r) * Math.sin((p.lng - origin.lng) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+const kmText = d => d < 1 ? Math.max(10, Math.round(d * 100) * 10) + 'm' : d.toFixed(d < 10 ? 1 : 0) + 'km';
+
+/* ---------- 一覧 ---------- */
+const trust = p => p.rating ? (p.rating * p.cnt + 4.1 * 80) / (p.cnt + 80) : 0;
+const SORT = {
+  rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.cnt || 0) - (a.cnt || 0),
+  trust: (a, b) => trust(b) - trust(a),
+  new: (a, b) => b.added - a.added,
+  old: (a, b) => a.added - b.added,
+  near: (a, b) => a._d - b._d,
+  cnt: (a, b) => (b.cnt || 0) - (a.cnt || 0),
+};
+function base() { // ジャンル以外のしぼり込み
+  const q = $('q').value.trim().toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean), f = S.flags;
+  return P.filter(p => {
+    p._s = state({ ...p, ...live(p) });
+    p._d = origin && S.where !== 'all' ? dist(p) : null;
+    if (S.where !== 'all' && (!origin || p._d > S.km)) return false;
+    if (p.status === 'closed' && !f.shut) return false;
+    if (f.fav && !p.fav) return false;
+    if (f.todo && p.visited) return false;
+    if (f.done && !p.visited) return false;
+    if (S.by && p.by !== S.by) return false;
+    const mine = tagsOf(p);
+    if (!S.tags.every(t => mine.includes(t))) return false;
+    return q.every(w => p._t.includes(w) || mine.some(t => t.includes(w)));
+  });
+}
+function chips(el, items) {
+  const a = document.activeElement, v = el.contains(a) ? a.dataset.v : null;
+  el.innerHTML = items.map(([v, t, on, n]) => `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(t)}${n === undefined ? '' : `<small>${n}</small>`}</button>`).join('');
+  if (v !== null) { const b = [...el.children].find(x => x.dataset.v === v); if (b) b.focus({ preventScroll: true }); }
+}
+const kmName = k => k < 1 ? k * 1000 + 'm' : k + 'km';
+const spotName = s => s.name + '駅';
+function render() {
+  const b = base(), n = {}, ready = S.where === 'all' || origin;
+  b.forEach(p => { n[p._c] = (n[p._c] || 0) + 1; });
+  const list = b.filter(p => S.cat ? p._c === S.cat : !NOT_MEAL.includes(p._c)).sort(SORT[S.sort === 'near' && (!origin || S.where === 'all') ? 'rating' : S.sort]);
+
+  // 下のバー
+  const on = Object.values(S.flags).filter(Boolean).length + (S.by ? 1 : 0) + S.tags.length;
+  $('placeBtn').textContent = S.where === 'all' ? '場所を選ぶ' : (S.where === 'here' ? '現在地' : spotName(S.spot)) + '・' + kmName(S.km);
+  $('catBtn').textContent = S.cat || 'ジャンル'; $('catBtn').classList.toggle('set', !!S.cat);
+  $('flagBtn').textContent = on ? '条件 ' + on : '条件'; $('flagBtn').classList.toggle('set', on > 0);
+
+  // シートの中身
+  chips($('where'), [['here', '今いる場所', S.where === 'here'],
+    ...S.recent.map((s, i) => ['r' + i, spotName(s), S.where === 'station' && S.spot && S.spot.lat === s.lat && S.spot.lng === s.lng]), ['all', 'すべての場所', S.where === 'all']]);
+  chips($('km'), KMS.map(k => [k, kmName(k), S.km === k]));
+  $('kmBox').hidden = S.where === 'all';
+  chips($('cats'), [['', 'すべて', !S.cat, b.filter(p => !NOT_MEAL.includes(p._c)).length], ...ORDER.filter(c => n[c] || c === S.cat).map(c => [c, c, S.cat === c, n[c] || 0])]);
+  const people = [...new Set(P.map(p => p.by).filter(Boolean))];
+  const used = TAGS.filter(t => P.some(p => tagsOf(p).includes(t)));
+  const groups = [...(used.length ? [['雰囲気', used.map(t => ['tag:' + t, t, S.tags.includes(t)])]] : []), ...FLAGS.map(([t, f]) => [t, f.map(([k, x]) => [k, x, S.flags[k]])]),
+    ...(people.length > 1 ? [['追加した人', people.map(w => ['by:' + w, w, S.by === w])]] : [])];
+  if ($('flags').children.length !== groups.length) $('flags').innerHTML = groups.map(g => `<section><h3>${esc(g[0])}</h3><div class="chips"></div></section>`).join('');
+  groups.forEach((g, i) => chips($('flags').children[i].lastElementChild, g[1]));
+  document.querySelectorAll('.x-go').forEach(x => { x.textContent = asking ? '調べています…' : list.length ? list.length + '軒を見る' : ready ? '合う店がありません' : '場所を選んでください'; x.disabled = asking || !list.length; });
+
+  $('sort').querySelector('[value=near]').disabled = !origin || S.where === 'all';
+  $('sort').value = $('sort').querySelector(`[value=${S.sort}]`).disabled ? 'rating' : S.sort;
+
+  suggest(list);
+  $('bar').hidden = !ready;
+  $('count').textContent = list.length + '軒';
+  $('list').innerHTML = list.slice(0, shown).map(card).join('') || (ready ? nothing(on) : '');
+  $('next').hidden = list.length <= shown;
+  $('next').textContent = 'もっと見る（残り' + (list.length - shown) + '軒）';
+}
+/* 0軒のときは、次にできることをボタンで出す */
+function nothing(on) {
+  const wider = S.where !== 'all' && KMS.find(k => k > S.km);
+  return `<li class="empty">条件に合うお店がありません<div class="go">${wider ? `<button type="button" data-fix="km" data-v="${wider}">${kmName(wider)}に広げる</button>` : ''}${S.cat ? '<button type="button" class="sub" data-fix="cat">ジャンルを外す</button>' : ''}${on ? '<button type="button" class="sub" data-fix="flags">条件を外す</button>' : ''}</div></li>`;
+}
+
+/* 写真と「強み」：見る店のぶんだけ取りに行き、開いている間だけ覚えておく */
+const looks = new Map();
+const live = p => { const l = looks.get(p.id); return l && l.hours ? { hours: l.hours, utc: l.utc, status: l.status || p.status } : {}; };
+function look(p) {
+  if (!hasApi || !p.id.startsWith('ChIJ')) return {};
+  if (!looks.has(p.id)) {
+    looks.set(p.id, { wait: true });
+    call('getLook', p.id).catch(() => null).then(v => { looks.set(p.id, v || {}); render(); if (openId === p.id) { drawPics(p); $('info').innerHTML = info(p); $('say').innerHTML = lookFull(p); $('week').innerHTML = weekFull(p); } });
+  }
+  return looks.get(p.id);
+}
+const photo = (l, p) => l.wait || l.photo ? `<div class="photo">${l.photo ? `<img src="${esc(l.photo)}" alt="${esc(p.name)}の写真">${l.by ? `<span>写真：${esc(l.by)}</span>` : ''}` : ''}</div>` : '';
+const lookFull = p => { const l = look(p); return (l.text ? `<h3>どんな店？</h3><p class="say" style="margin:0 0 4px">${esc(l.text)}</p><p class="src">${esc(l.note)}　Google Maps${/^https:/.test(l.more) ? `　<a href="${esc(l.more)}">口コミを読む</a>` : ''}</p>` : ''); };
+
+/* ふたりの写真：登録がある店のぶんだけ読む */
+const mine = new Map();
+function pics(p) {
+  if (!p.pics && !mine.has(p.id)) return [];
+  if (!mine.has(p.id)) {
+    mine.set(p.id, null);
+    call('getPhotos', p.id).then(v => { mine.set(p.id, v); }, () => { mine.delete(p.id); p.pics = 0; say('写真を読み込めませんでした。開き直してください。'); }).then(() => { render(); drawPics(p); });
+  }
+  return mine.get(p.id) || [];
+}
+const picBox = p => { const l = pics(p), wait = mine.get(p.id) === null; return (wait ? '<div class="photo"></div>' : l.length ? `<div class="pics">${l.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(p.name)}の写真 ${i + 1}"><button type="button" data-del="${esc(x.id)}">消す</button></figure>`).join('')}</div>` : photo(look(p), p)); };
+const addBox = p => { const l = mine.get(p.id); return (l !== null && (l || []).length < 4 && !(p.pics && !l) ? `<label class="add"><span>写真を追加</span><input type="file" accept="image/*" aria-label="写真を追加"></label>` : ''); };
+const drawPics = p => { if (openId === p.id && $('look')) { $('look').innerHTML = picBox(p); $('add').innerHTML = addBox(p); } };
+/* 長い辺900pxのJPEGに縮める。描き直すので、撮影場所などの情報は残らない */
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const r = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.naturalWidth * r)); c.height = Math.max(1, Math.round(im.naturalHeight * r));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    let out = ''; for (const q of [.75, .6, .45, .3]) { out = c.toDataURL('image/jpeg', q); if (out.length < 170000) break; }
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function addPic(p, input) {
+  const label = input.parentElement.firstElementChild, file = input.files[0]; if (!file) return;
+  edits++; input.disabled = true; label.textContent = '保存しています…';
+  let note = '';
+  try {
+    let src; try { src = await shrink(file); } catch (e) { throw new Error('この写真は読み込めませんでした'); }
+    const id = await call('addPhoto', p.id, src);
+    mine.set(p.id, [...(mine.get(p.id) || []), { id, src }]); p.pics = mine.get(p.id).length; render();
+  } catch (e) { note = (e && e.message || '保存できませんでした') + '。もう一度お試しください。'; }
+  drawPics(p);
+  if (note && openId === p.id) $('add').insertAdjacentHTML('beforeend', `<p class="warn" role="alert" style="margin-top:8px">${esc(note)}</p>`);
+}
+async function delPic(p, b) {
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '本当に消す'; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = '消す'; } }, 4000); return; }
+  edits++; b.disabled = true; b.textContent = '消しています…';
+  try { await call('removePhoto', p.id, b.dataset.del); mine.set(p.id, mine.get(p.id).filter(x => x.id !== b.dataset.del)); p.pics = mine.get(p.id).length; render(); drawPics(p); }
+  catch (e) { b.disabled = false; delete b.dataset.sure; b.textContent = '消せませんでした'; }
+}
+
+/* よそのサイトで雰囲気を見る：店名と市区町村で検索した画面を開く */
+const words = p => { const m = /(?:都|道|府|県)([^\d０-９]*?[市区町村])/.exec(p.addr); return encodeURIComponent(p.name + (m ? ' ' + m[1] : '')); };
+const picUrl = p => 'https://www.google.com/search?udm=2&q=' + words(p);
+const peek = p => `<h3>雰囲気を見る</h3><div class="peek"><a href="${esc(picUrl(p))}">写真</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(p.name)}">Instagram</a><a href="https://tabelog.com/rstLst/?sk=${encodeURIComponent(p.name)}">食べログ</a></div>`;
+
+/* 次は、ここ：まだ行っていない → 点数と口コミ数、の順に候補を並べて1軒ずつ出す。場所が決まる前は場所を聞く */
+let turn = 0, drawn = '';
+function suggest(list) {
+  const el = $('next1');
+  const show = h => { el.hidden = !h; if (h !== drawn) el.innerHTML = drawn = h; };
+  if ($('q').value.trim()) return show('');
+  if (S.where === 'all' || !origin) return show(asking
+    ? '<h2>現在地を調べています…</h2>'
+    : `<h2>どこで食べる？</h2>${trouble ? `<p class="meta">${esc(trouble)}</p>` : ''}<div class="go"><button type="button" data-go="here">今いる場所</button><button type="button" class="sub" data-go="station">駅から</button></div>`);
+  const c = list.filter(p => p.rating && !p.status).sort((a, b) => !!a.visited - !!b.visited || trust(b) - trust(a)).slice(0, 30);
+  if (!c.length) return show('');
+  const p = c[turn % c.length];
+  const l = look(p);
+  const my = pics(p)[0];
+  show(`${my ? `<div class="photo"><img src="${esc(my.src)}" alt="${esc(p.name)}の写真"></div>` : photo(l, p)}<small>次は、ここ</small><h2><button type="button" data-shop="${esc(p.id)}">${esc(p.name)}</button></h2><p class="meta">${facts(p)}</p>${p._s.t ? `<p class="${p._s.warn ? 'warn' : ''}">${status(p)}</p>` : ''}${l.text ? `<p class="say">${esc(l.text)}</p><p class="src">${esc(l.note)}　Google Maps${/^https:/.test(l.more) ? `　<a href="${esc(l.more)}">口コミを読む</a>` : ''}</p>` : ''}
+    <div class="go"><a href="${esc(mapUrl(p))}">地図で開く</a><a class="sub" href="${esc(picUrl(p))}">写真</a>${c.length > 1 ? '<button type="button" class="sub" data-go="other">ほかの店</button>' : ''}</div>`);
+}
+const now = p => { const l = looks.get(p.id) || {}; return { rating: l.rating || p.rating, cnt: l.cnt || p.cnt }; };
+const facts = p => [now(p).rating ? Number(now(p).rating).toFixed(1) + (now(p).cnt ? '（' + Number(now(p).cnt).toLocaleString() + '件）' : '') : '', p.type || p._c, p.price, p._d === null ? '' : kmText(p._d)].filter(Boolean).map(esc).join('・');
+const status = p => { const s = p._s; return (s.k === 'open' ? '<span class="dot"></span>' : '') + s.t + (s.d ? '　' + s.d : ''); };
+const mapUrl = p => 'https://www.google.com/maps/search/?api=1&query=' + (p.id.startsWith('pt_') ? p.lat + ',' + p.lng : encodeURIComponent(p.name) + '&query_place_id=' + encodeURIComponent(p.id));
+
+function card(p) {
+  const s = p._s;
+  return `<li><button type="button" class="shop" data-shop="${esc(p.id)}"><span>
+    <span class="name">${esc(p.name)}</span>
+    <span class="meta cut">${[p.fav ? 'お気に入り' : '', p.visited ? '行った' : '', p._d === null ? '' : kmText(p._d), p.type || p._c, p.price].filter(Boolean).map(esc).join('・')}</span>
+    ${p.tags ? `<span class="meta cut">${esc(tagsOf(p).join('・'))}</span>` : ''}
+    ${s.t ? `<span class="meta${s.warn ? ' warn' : ''}">${status(p)}</span>` : ''}</span>
+    <span class="score">${p.rating ? Number(p.rating).toFixed(1) : '–'}</span></button></li>`;
+}
+const info = p => { const s = p._s; return `<p class="meta">${facts(p)}</p>${s.t ? `<p class="${s.warn ? 'warn' : ''}">${status(p)}</p>` : ''}${s.pct === undefined ? '' : `<div class="track" role="img" aria-label="営業時間の${s.pct}%が経過"><i style="width:${s.pct}%"></i></div>`}`; };
+const weekFull = p => { const w = week({ ...p, ...live(p) }); return w ? '<h3>営業時間</h3>' + w : ''; };
+function detail() {
+  const p = P.find(p => p.id === openId); if (!p) return;
+  const d = new Date(p.added * 1000);
+  $('shop').innerHTML = `<header><h2 id="tShop" tabindex="-1" autofocus>${esc(p.name)}</h2><button type="button" class="x">閉じる</button></header>
+    <div class="more"><div id="look">${picBox(p)}</div><div id="info">${info(p)}</div>
+    <div class="go"><a href="${esc(mapUrl(p))}">地図で開く</a>
+    <button type="button" class="chip" data-m="fav" aria-pressed="${!!p.fav}">お気に入り</button>
+    <button type="button" class="chip" data-m="visited" aria-pressed="${!!p.visited}">行った</button></div>
+    <div id="say">${lookFull(p)}</div>
+    ${peek(p)}
+    <h3>ふたりの雰囲気タグ</h3><div class="chips">${TAGS.map(t => `<button type="button" class="chip" data-tag="${t}" aria-pressed="${tagsOf(p).includes(t)}">${t}</button>`).join('')}</div>
+    <h3>ふたりの写真</h3><div id="add">${addBox(p)}</div>
+    <h3>ふたりのメモ</h3><textarea aria-label="ふたりのメモ" placeholder="入力すると自動で保存" maxlength="1000">${esc(p.memo || '')}</textarea>
+    ${p.note ? `<h3>Googleマップのメモ</h3><p>${esc(p.note)}</p>` : ''}
+    <div id="week">${weekFull(p)}</div>
+    <h3>住所</h3><p>${esc(p.addr)}</p>
+    <p class="meta">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日に${p.by ? esc(p.by) + ' が' : ''}追加</p></div>`;
+}
+
+/* ---------- 操作 ---------- */
+const say = t => { $('msg').hidden = !t; $('msg').textContent = t || ''; };
+const again = () => { shown = 60; turn = 0; keep(); render(); };
+const open = id => { const d = $(id); if (!d.open) { d.showModal(); d.scrollTop = 0; } };
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x, .x-go')) d.close(); });
+  d.addEventListener('close', () => { if (d.id === 'dShop') { flush(); openId = null; render(); } });
+});
+$('dock').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.open); });
+document.querySelectorAll('.x-go').forEach(b => b.addEventListener('click', () => scrollTo(0, 0)));
+$('qBtn').addEventListener('click', () => {
+  const h = $('q').hidden = !$('q').hidden; $('qBtn').setAttribute('aria-expanded', !h);
+  if (h) { if ($('q').value) { $('q').value = ''; again(); } } else $('q').focus();
+});
+$('q').addEventListener('input', again);
+$('sort').addEventListener('change', e => { S.sort = e.target.value; again(); });
+$('next').addEventListener('click', () => { shown += 60; render(); });
+const onChip = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); again(); } });
+onChip('cats', v => { S.cat = v; $('dCat').close(); scrollTo(0, 0); });
+onChip('km', v => { S.km = Number(v); });
+onChip('flags', v => {
+  if (v.startsWith('tag:')) { const t = v.slice(4); S.tags = S.tags.includes(t) ? S.tags.filter(x => x !== t) : [...S.tags, t]; return; }
+  if (v.startsWith('by:')) { S.by = S.by === v.slice(3) ? '' : v.slice(3); return; }
+  S.flags[v] = !S.flags[v];
+  if (v === 'todo') S.flags.done = false;
+  if (v === 'done') S.flags.todo = false;
+});
+onChip('where', v => {
+  $('nearMsg').textContent = trouble = ''; $('stPick').hidden = true; asking = false;
+  if (v === 'here') return locate();
+  if (v === 'all') { S.where = 'all'; origin = null; return; }
+  $('st').value = ''; useSpot(S.recent[Number(v.slice(1))]);
+});
+$('next1').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  if (b.dataset.go === 'other') { turn++; render(); $('next1').querySelector('[data-go]').focus({ preventScroll: true }); }
+  if (b.dataset.go === 'here') { locate(); render(); }
+  if (b.dataset.go === 'station') { open('dPlace'); $('st').focus(); }
+});
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('[data-shop]'), f = e.target.closest('[data-fix]');
+  if (b) { openId = b.dataset.shop; detail(); open('dShop'); }
+  if (f) { if (f.dataset.fix === 'km') S.km = Number(f.dataset.v); if (f.dataset.fix === 'cat') S.cat = ''; if (f.dataset.fix === 'flags') { S.flags = {}; S.by = ''; S.tags = []; } again(); }
+});
+
+let ask = 0;
+function locate() {
+  const me = ++ask;
+  S.where = 'here'; origin = null; asking = true; trouble = ''; $('nearMsg').textContent = '現在地を調べています…';
+  const ng = e => {
+    if (me !== ask || S.where !== 'here') return;
+    asking = false; S.where = 'all';
+    trouble = e && e.code === 1 ? '位置情報が許可されていません。iPhoneの設定で許可するか、駅から探してください。' : '現在地を取得できませんでした。駅から探してください。';
+    $('nearMsg').textContent = trouble; again();
+  };
+  if (!navigator.geolocation) return ng();
+  navigator.geolocation.getCurrentPosition(g => {
+    if (me !== ask || S.where !== 'here') return;
+    asking = false; origin = { lat: g.coords.latitude, lng: g.coords.longitude }; $('nearMsg').textContent = '今いる場所からの直線距離'; again();
+  }, ng, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
+function useSpot(s) {
+  ask++; asking = false; trouble = '';
+  S.where = 'station'; S.spot = origin = { name: s.name, pref: s.pref, lat: s.lat, lng: s.lng };
+  S.recent = [S.spot, ...S.recent.filter(x => x.lat !== s.lat || x.lng !== s.lng)].slice(0, 4);
+  $('nearMsg').textContent = s.name + '駅（' + s.pref + '）からの直線距離'; again();
+}
+let picks = [];
+async function station() {
+  const name = $('st').value.trim(); if (!name) return;
+  const me = ++ask;
+  $('nearMsg').textContent = '駅を探しています…'; $('stPick').hidden = true; asking = true; render();
+  try {
+    const list = await call('findStation', name);
+    if (me !== ask) return;
+    asking = false;
+    if (!list.length) { $('nearMsg').textContent = '「' + name + '」という駅が見つかりません。正式な駅名で入れてください。'; return render(); }
+    // 同じ名前の駅は、近くに登録店が多いほうを先に出す
+    const now = origin, nearby = s => { origin = s; return P.filter(p => dist(p) < 5).length; };
+    picks = list.map(s => [nearby(s), s]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    origin = now;
+    if (list.length > 1) { chips($('stPick'), picks.map((s, i) => [i, s.name + '（' + s.pref + '）', i === 0])); $('stPick').hidden = false; }
+    useSpot(picks[0]);
+  } catch (e) { if (me !== ask) return; asking = false; $('nearMsg').textContent = '駅を調べられませんでした。通信状況を確認して、もう一度お試しください。'; render(); }
+}
+$('stForm').addEventListener('submit', e => { e.preventDefault(); $('st').blur(); station(); });
+$('stPick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('stPick').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  S.recent = S.recent.filter(x => x !== S.spot); useSpot(picks[Number(b.dataset.v)]);
+});
+
+let edits = 0; // 読み込み中に書き込みがあったら、古い内容で上書きしないように読み直す
+async function save(p, mark) {
+  edits++;
+  const before = {}; Object.keys(mark).forEach(k => { before[k] = p[k]; });
+  Object.assign(p, mark);
+  try { await call('saveMark', p.id, mark); say(''); }
+  catch (e) {
+    if ('memo' in mark) { p.memo = before.memo; say('メモを保存できませんでした。もう一度お試しください。'); }
+    else { Object.assign(p, before); render(); say('保存できませんでした。もう一度お試しください。'); if (openId === p.id && !typing()) detail(); }
+  }
+}
+$('shop').addEventListener('change', e => { if (e.target.type === 'file') addPic(P.find(p => p.id === openId), e.target); });
+$('shop').addEventListener('click', e => {
+  const x = e.target.closest('[data-del]'), t = e.target.closest('[data-tag]');
+  if (x) return delPic(P.find(p => p.id === openId), x);
+  if (t) {
+    const p = P.find(p => p.id === openId), v = t.dataset.tag, has = tagsOf(p); flush();
+    save(p, { tags: TAGS.filter(y => y === v ? !has.includes(y) : has.includes(y)).join(',') });
+    t.setAttribute('aria-pressed', !has.includes(v)); return render();
+  }
+  const m = e.target.closest('[data-m]'); if (!m) return;
+  const p = P.find(p => p.id === openId), k = m.dataset.m; flush();
+  save(p, { [k]: !p[k] }); m.setAttribute('aria-pressed', !!p[k]); render();
+});
+let timer = 0, draft = null;
+function flush() { clearTimeout(timer); if (draft) { const d = draft; draft = null; if ((d.p.memo || '') !== d.v) save(d.p, { memo: d.v }); } }
+$('shop').addEventListener('input', e => { if (e.target.tagName !== 'TEXTAREA') return; draft = { p: P.find(p => p.id === openId), v: e.target.value }; clearTimeout(timer); timer = setTimeout(flush, 1200); });
+$('shop').addEventListener('focusout', flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else if (P.length) render(); });
+const typing = () => document.activeElement && document.activeElement.tagName === 'TEXTAREA';
+
+/* ---------- 読み込みと更新 ---------- */
+function take(json) {
+  const d = JSON.parse(json);
+  hasApi = d.hasApi; $("note").hidden = !hasApi; $("gList").hidden = !d.listUrl; $("gList").href = d.listUrl || ""; syncedAt = d.syncedAt;
+  P = d.places.map(p => ({ ...p, _c: catOf(p), _t: [p.name, p.addr, p.type, p.memo, p.note].join(' ').toLowerCase().normalize('NFKC') }));
+  const t = new Date(syncedAt * 1000);
+  $('sync').textContent = `リスト${P.length}か所・${t.getMonth() + 1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')} 更新`;
+  render();
+}
+$('refresh').addEventListener('click', async () => {
+  if (busy) return; busy = true; flush();
+  const b = $('refresh'); b.disabled = true; b.textContent = '更新中…'; turn = 0;
+  try {
+    say('Googleマップのリストを確認しています…');
+    const r = await call('refreshList');
+    const text = r.added || r.removed ? [r.added && r.added + '軒を追加', r.removed && r.removed + '軒を外しました'].filter(Boolean).join('、') : '新しいお店はありませんでした';
+    take(await call('getData'));
+    say(text);
+  } catch (e) { say('更新できませんでした。' + (e && e.message || '')); }
+  busy = false; b.disabled = false; b.textContent = '更新';
+});
+setInterval(() => { if (!document.hidden && P.length) render(); }, 60000);
+$('bar').hidden = true;
+$('list').innerHTML = '<li class="empty">お店を読み込んでいます…</li>';
+if (S.where === 'here') locate();
+/* 前回の内容をすぐ出してから、新しい内容に差し替える */
+let old = false;
+try { const c = localStorage.getItem('yoriData:' + KEY); if (c) { take(c); old = true; $('sync').textContent += '（確認中…）'; } } catch (e) {}
+async function load() {
+  let n, json;
+  do { n = edits; json = await call('getData'); } while (n !== edits);
+  take(json);
+  try { localStorage.setItem('yoriData:' + KEY, json); } catch (e) {}
+}
+load().catch(e => { if (old) { say('最新の内容を読み込めなかったので、前回の内容を表示しています。'); return; } $('sync').textContent = '読み込めませんでした'; $('list').innerHTML = ''; say('お店を読み込めませんでした。開き直してください。' + (e && e.message || '')); });
+}
+</script>
+</body>
+</html>
