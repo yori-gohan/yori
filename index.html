@@ -6,176 +6,167 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#faf7f0">
+<meta name="theme-color" content="#fdfbef">
 <meta name="apple-mobile-web-app-title" content="yori">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <base target="_blank">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:only light;--bg:#faf7f0;--soft:#efeae0;--ink:#1a1a1a;--sub:#645e56;--line:#dcd5c8;--main:#1a1a1a;--on:#fff;--dot:#e2472b;--warn:#b5341b}
+:root{color-scheme:only light;--bg:#fdfbef;--ink:#333;--sub:#66635b;--line:#dad6c5;--dot:#d8432a;--warn:#a8321a;--r:14px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
-button,input,select,textarea{font:inherit;color:inherit;font-size:16px}
-button{cursor:pointer;touch-action:manipulation;border:0;background:none}
-:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
-.wrap{max-width:680px;margin:auto;padding-inline:max(24px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;justify-content:space-between;padding-top:calc(18px + env(safe-area-inset-top))}
-h1{margin:0;line-height:0}
-.logo{width:36px;height:34px;fill:var(--main)}
-.logo circle+circle{fill:var(--dot)}
-#refresh{min-height:44px;padding:0 0 0 16px;font-size:14px;color:var(--sub)}
-.icon{width:44px;height:44px;display:grid;place-items:center;padding:0}
-.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.right{display:flex;align-items:center}
-#refresh{padding:0 0 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--soft);font-size:15px}
-.chip small{margin-left:6px;font-size:13px;color:var(--sub)}
-.chip[aria-pressed=true]{background:var(--main);color:var(--on);font-weight:500}
-.chip[aria-pressed=true] small{color:inherit}
-input{width:100%;height:48px;border:0;border-radius:24px;padding:0 20px;background:var(--soft);-webkit-appearance:none}
-input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
-#q{margin-top:10px}
-#msg{margin:12px 0 0;font-size:14px;color:var(--sub)}
-#next1{padding:26px 0 4px}
-#next1 small{font-size:14px;color:var(--sub)}
-#next1 h2{font-size:27px;line-height:1.3;font-weight:500;margin:4px 0 6px;overflow-wrap:anywhere;text-wrap:balance}
-#next1 h2 button{padding:0;font:inherit;text-align:left}
-#next1 p{margin:2px 0}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.go a,.go button,.wide{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;text-decoration:none;font-weight:500;background:var(--main);color:var(--on)}
-.go .sub{background:var(--soft);color:var(--ink);font-weight:400}
-.go .chip{padding:0 15px;font-weight:400;background:var(--soft);color:var(--ink);white-space:nowrap}
-.go .chip[aria-pressed=true]{font-weight:500;background:var(--main);color:var(--on)}
-#shop .go{gap:8px}#shop .go a{padding:0 18px;white-space:nowrap}
-.meta{font-size:14px;color:var(--sub)}
-.photo{position:relative;height:156px;margin:0 0 14px;border-radius:20px;overflow:hidden;background:var(--soft)}
-.photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo span{position:absolute;right:10px;bottom:8px;padding:1px 8px;border-radius:10px;font-size:12px;background:rgb(0 0 0/.55);color:#fff}
-#next1 .say,.say{margin:10px 0 0;font-size:16px;line-height:1.6}
-#next1 .say{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#next1 .src,.more .src{font-size:12px;color:var(--sub)}.src a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 "Kaisei Opti","Hiragino Mincho ProN",serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;text-align:inherit}
+a{color:inherit}h1,h2,h3,p,dl,dd{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:680px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;margin-top:env(safe-area-inset-top)}
+h1{line-height:0}.logo{width:34px;height:32px;fill:var(--ink)}.logo circle+circle{fill:var(--dot)}
+#qBtn{width:44px;height:44px;margin-left:-11px;display:grid;place-items:center}#qBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round}
+#refresh{justify-self:end;min-height:44px;font-size:12px;font-weight:500}
+input,textarea{width:100%;border:1px solid var(--ink);border-radius:var(--r);background:none;-webkit-appearance:none}
+input{height:50px;padding:0 16px}input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
+#q{margin-bottom:10px}
+#msg{margin-bottom:12px;font-size:13px;color:var(--sub)}
+/* 場所と距離の枠 */
+.box{display:flex;border:1px solid var(--ink);border-radius:var(--r)}
+.box>*{position:relative;display:flex;align-items:center;gap:14px;min-height:50px;padding:0 16px;font-size:16px;font-weight:500;white-space:nowrap}
+.box>:first-child{flex:1;justify-content:space-between}.box>:first-child span{overflow:hidden;text-overflow:ellipsis}
+.box>:not(:first-child){border-left:1px solid var(--ink)}
+.v::after{content:"";flex:none;width:7px;height:7px;margin:-4px 2px 0 0;border:solid;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#hereBtn{font-size:14px}
+/* 見えている文字の上に、透明な選択欄を重ねる（小さい文字でもiPhoneで拡大されない） */
+.pick{position:relative}.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;-webkit-appearance:none}
+.pick:focus-within{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+#rail{position:sticky;top:0;z-index:1;display:flex;gap:22px;overflow-x:auto;margin:8px -20px 0;padding:2px 20px;background:var(--bg);box-shadow:0 6px 8px var(--bg);scrollbar-width:none}
+#rail::-webkit-scrollbar,.labs::-webkit-scrollbar,.pics::-webkit-scrollbar{display:none}
+#rail button{flex:none;min-height:46px;font-size:14px;color:var(--sub)}
+#rail [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+#rail :focus-visible{outline-offset:-3px}
+/* おすすめのカード */
+#next1{margin:0 -20px}
+#next1 .tell{padding:12px 20px 0;color:var(--sub);font-size:13px}
+.labs{display:flex;gap:12px;overflow-x:auto;padding:12px 20px 0;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.lab{flex:none;width:min(420px,calc(100% - 56px));scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--t)}
+.lab:only-child{width:100%}
+.lab img{display:block;width:100%;height:132px;object-fit:cover}
+.up{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:154px;padding:18px 18px 20px}.lab img+.up{min-height:0}
+.kind{display:flex;justify-content:space-between;gap:14px;font-size:12px;font-weight:500}.kind span+span{flex:none}
+.lab h2{font-size:25px;font-weight:500;line-height:1.4;letter-spacing:.03em;overflow-wrap:anywhere}
+.lab dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 12px;padding:14px 18px 16px;border-top:1px solid rgb(51 51 51/.55)}
+dt{font-size:11px;color:#55524a}dd{font-size:15px;font-weight:700;white-space:nowrap}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 18px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none}
+.lab .go{justify-content:space-between}
+.lab .go:focus-visible{outline-color:var(--bg);outline-offset:-5px}
+.dash{display:flex;gap:10px;justify-content:center;margin-top:20px}.dash i{width:28px;height:3px;border-radius:2px;background:#cfcbbb}.dash i.on{width:42px;background:var(--ink)}
+@media(max-width:350px){.lab dd{font-size:13px}}
+/* 一覧 */
+.bar{display:flex;align-items:center;gap:22px;margin-top:26px;border-bottom:1px solid var(--ink)}
+.bar b{flex:1;font-size:18px;font-weight:500}
+.bar .lk{display:flex;align-items:center;min-height:48px;font-size:12px;font-weight:500}.bar .lk span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+ul{list-style:none;margin:0;padding:0}
+#list li{border-bottom:1px solid var(--line)}
+.shop{display:grid;grid-template-columns:1fr auto;gap:3px 16px;width:100%;padding:15px 0}
+.name{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:pretty}
+.score{font-size:15px;font-weight:700;text-align:right}
+.meta{font-size:12px;color:var(--sub)}
+.shop .meta{grid-column:1/-1;font-weight:500}
+.cols{display:grid;grid-template-columns:1.150fr 56px 1.200fr;gap:10px}.cols.two{grid-template-columns:1fr 1fr}
+.cols span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cols span:last-child{text-align:right}
+.mine{color:var(--ink)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:7px;vertical-align:1px}
-.warn{color:var(--warn)}.warn .dot{background:none;box-shadow:inset 0 0 0 2px var(--dot)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0}
-.bar b{font-weight:500;font-size:18px;white-space:nowrap}
-.bar select{min-height:44px;border:0;background-color:transparent;padding:0 18px 0 0;font-size:15px;text-align:right;appearance:none;-webkit-appearance:none;max-width:100%;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(-45deg,transparent 50%,var(--sub) 50%);background-size:5px 5px;background-position:right 5px center,right 0 center;background-repeat:no-repeat}
-select option{background:var(--bg);color:var(--ink)}
-ul{list-style:none;margin:8px 0 0;padding:0}
-.shop{display:flex;align-items:baseline;gap:16px;width:100%;text-align:left;padding:15px 0}
-#list li{border-top:1px solid var(--line)}#list li:last-child{border-bottom:1px solid var(--line)}
-.shop>span:first-child{flex:1}
-.name{display:block;font-weight:500;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
-.shop .meta{display:block;margin-top:2px}
-.shop .cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.score{font:500 21px/1 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.more p{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
-.more table{font-size:15px;border-collapse:collapse;margin:14px 0}
-.more td{padding:2px 18px 2px 0;vertical-align:top}
-.more .today{font-weight:500}
-.track{height:4px;border-radius:2px;background:var(--line);margin:12px 0;max-width:260px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--dot)}
-textarea{width:100%;min-height:76px;border:0;border-radius:16px;padding:12px 16px;background:var(--soft);resize:vertical;display:block}
-#next{display:block;width:100%;min-height:52px;margin:20px 0;border-radius:26px;background:var(--soft)}
+.warn,.shop .warn{color:var(--warn)}.warn .dot{background:none;box-shadow:inset 0 0 0 2px var(--dot)}
+#next{display:block;width:100%;min-height:50px;margin:20px 0;border:1px solid var(--ink);border-radius:var(--r);text-align:center;font-weight:500}
 .empty{padding:28px 0;color:var(--sub)}
-.empty .go{margin-top:14px}
-/* 画面下の操作バー */
-#dock{position:fixed;z-index:2;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;width:min(420px,calc(100% - 32px));background:var(--main);color:var(--on);border-radius:28px;padding:4px;box-shadow:0 6px 24px rgb(0 0 0/.22)}
-#dock button{flex:1;min-height:48px;padding:0 10px;border-radius:24px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#dock button:first-child{flex:1.7;font-weight:500}
-#dock .set::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:6px;vertical-align:1px}
-/* 下から出るシート */
+.fix{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* 下から出る画面 */
 html:has(dialog[open]){overflow:hidden}
-dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgb(0 0 0/.42)}
-.sheet{padding:20px 24px calc(24px + env(safe-area-inset-bottom))}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(40 38 34/.42)}
+.sheet{padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
 .sheet header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
-.sheet h2{font-size:22px;line-height:1.35;font-weight:500;margin:6px 0 0;overflow-wrap:anywhere;outline:0}
-.sheet h3{font-size:14px;font-weight:400;color:var(--sub);margin:22px 0 8px}
-.x{flex:none;min-height:44px;padding:0;color:var(--sub);font-size:15px}
-.wide{width:100%;min-height:52px;margin-top:26px;border-radius:26px}
-.wide:disabled{opacity:.45}
-form{display:flex;gap:8px;margin-top:8px}
-form button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--soft)}
-#nearMsg{margin:10px 0 0;font-size:14px;color:var(--sub)}
-#stPick{margin-top:10px}
+.sheet h2{margin-top:6px;font-size:22px;font-weight:500;line-height:1.4;letter-spacing:.02em;overflow-wrap:anywhere;outline:0}
+.sheet h3{margin:26px 0 10px;font-size:13px;font-weight:500;color:var(--sub)}
+.x{flex:none;min-height:44px;font-size:13px}
+.sheet .go{border-radius:var(--r)}.x-go{margin-top:26px}.go:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:12px;font-size:14px;text-align:center}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+form{display:flex;gap:8px}form button{flex:none;min-height:50px;padding:0 20px;border:1px solid var(--ink);border-radius:var(--r);font-weight:500}
+#nearMsg{margin-top:10px;font-size:13px;color:var(--sub)}#stPick{margin-top:10px}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .24s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
-.pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 14px;padding:0 24px;scrollbar-width:none}
-.pics figure{position:relative;flex:none;margin:0;width:82%;height:210px;border-radius:20px;overflow:hidden;background:var(--soft);scroll-snap-align:center}
-.pics figure:only-child{width:100%}
+/* 店の画面 */
+.spec{margin-bottom:14px;padding:16px 18px;border-radius:var(--r);background:var(--t)}
+.spec dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:14px;padding-top:14px;border-top:1px solid rgb(51 51 51/.55)}
+.spec+p{margin-bottom:12px}
+.links{display:flex;justify-content:space-between;margin:8px 0 10px}.links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-underline-offset:5px;text-decoration-thickness:1px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more p{overflow-wrap:anywhere}.say{line-height:1.7}.src{font-size:12px;color:var(--sub)}
+.more table{border-collapse:collapse}.more td{padding:2px 18px 2px 0;vertical-align:top}.more .today{font-weight:700}
+.track{height:4px;border-radius:2px;background:var(--line);margin:12px 0;max-width:260px;overflow:hidden}.track i{display:block;height:100%;background:var(--dot)}
+textarea{display:block;min-height:88px;padding:12px 16px;border-color:var(--line);resize:vertical}
+.photo{position:relative;height:200px;margin-bottom:14px;border-radius:var(--r);overflow:hidden;background:#efebdb}.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo span{position:absolute;right:10px;bottom:8px;padding:1px 8px;border-radius:10px;font-size:12px;background:rgb(0 0 0/.55);color:#fff}
+.pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+.pics figure{position:relative;flex:none;margin:0;width:82%;height:220px;border-radius:var(--r);overflow:hidden;background:#efebdb;scroll-snap-align:center}.pics figure:only-child{width:100%}
 .pics img{display:block;width:100%;height:100%;object-fit:cover}
-.pics button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:22px;font-size:14px;background:rgb(0 0 0/.55);color:#fff}
-.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--soft);font-size:15px;cursor:pointer}
-.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.add:focus-within{outline:2px solid var(--dot);outline-offset:3px}
-.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.peek a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--soft);color:var(--ink);font-size:15px;text-decoration:none}
-.go a.sub{background:var(--soft);color:var(--ink);font-weight:400}
-#next1 .go{gap:8px}#next1 .go a,#next1 .go button{padding:0 18px;white-space:nowrap}
-footer{padding-block:32px calc(110px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub)}
-footer p{margin:0 0 8px}
-footer a{color:inherit}
+.pics button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:13px;background:rgb(40 38 34/.62);color:#fff}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.add:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+footer{padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:12px;color:var(--sub)}footer p{margin-bottom:8px}
 </style>
 </head>
 <body>
 <header class="wrap">
   <div class="top">
+    <button id="qBtn" type="button" aria-label="店名で探す" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     <h1><svg class="logo" viewBox="22 23 56 53" role="img" aria-label="yori"><circle cx="44" cy="45" r="21"/><circle cx="68.6" cy="66.2" r="8"/></svg></h1>
-    <div class="right">
-      <button class="icon" id="qBtn" type="button" aria-label="店名で探す" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
-      <button id="refresh" type="button">更新</button>
-    </div>
+    <button id="refresh" type="button">更新</button>
   </div>
   <input id="q" type="search" placeholder="店名・住所・メモで探す" aria-label="店名・住所・メモで探す" autocomplete="off" hidden>
   <p id="msg" role="status" hidden></p>
 </header>
 <main class="wrap">
-  <section id="next1" aria-label="次に行くお店" hidden></section>
+  <div class="box"><button type="button" class="v" id="placeBtn"><span>場所を選ぶ</span></button><button type="button" id="hereBtn">今いる場所</button>
+    <div class="pick v" id="kmPick" hidden><span id="kmNow"></span><select id="kmSel" aria-label="距離"></select></div></div>
+  <div id="rail" role="group" aria-label="ジャンル" hidden></div>
+  <section id="next1" aria-label="おすすめ" hidden></section>
   <div class="bar" id="bar"><b id="count"></b>
-    <select id="sort" aria-label="並び順">
+    <button type="button" class="lk" id="flagBtn"><span>条件</span></button>
+    <div class="pick lk"><span id="sortNow"></span><select id="sort" aria-label="並び順">
+      <option value="trust">おすすめ順</option>
       <option value="rating">点数が高い順</option>
-      <option value="trust">点数＋口コミ数</option>
       <option value="near">近い順</option>
       <option value="new">追加が新しい順</option>
       <option value="old">追加が古い順</option>
       <option value="cnt">口コミが多い順</option>
-    </select>
+    </select></div>
   </div>
   <ul id="list"></ul>
   <button id="next" type="button" hidden>もっと見る</button>
 </main>
-<footer class="wrap"><p id="sync">読み込み中…</p><p id="note" hidden>営業時間は通常の曜日ごとの時間です。祝日や年末年始は、お店のGoogleマップで確認してください。</p><a id="gList" hidden>Googleマップのリストを開く</a></footer>
-
-<nav id="dock" aria-label="探し方">
-  <button type="button" data-open="dPlace" id="placeBtn">場所</button>
-  <button type="button" data-open="dCat" id="catBtn">ジャンル</button>
-  <button type="button" data-open="dFlag" id="flagBtn">条件</button>
-</nav>
+<footer class="wrap"><p id="sync">読み込み中…</p><p id="note" hidden>営業時間は通常の曜日ごとの時間です。祝日や年末年始は、お店のGoogleマップで確認してください。</p><p><a id="gList" hidden>Googleマップのリストを開く</a></p></footer>
 
 <dialog id="dPlace" aria-labelledby="tPlace"><div class="sheet">
   <header><h2 id="tPlace" tabindex="-1" autofocus>どこで食べる？</h2><button type="button" class="x">閉じる</button></header>
   <div class="chips" id="where"></div>
   <h3>駅から</h3>
-  <form id="stForm" style="margin:0"><input id="st" placeholder="駅名（例：渋谷）" aria-label="駅名" autocomplete="off" enterkeyhint="search"><button>探す</button></form>
+  <form id="stForm"><input id="st" placeholder="駅名（例：渋谷）" aria-label="駅名" autocomplete="off" enterkeyhint="search"><button>探す</button></form>
   <div class="chips" id="stPick" hidden></div>
   <p id="nearMsg" role="status"></p>
   <div id="kmBox"><h3>距離</h3><div class="chips" id="km" role="group" aria-label="距離"></div></div>
-  <button type="button" class="wide x-go"></button>
-</div></dialog>
-
-<dialog id="dCat" aria-labelledby="tCat"><div class="sheet">
-  <header><h2 id="tCat" tabindex="-1" autofocus>何を食べる？</h2><button type="button" class="x">閉じる</button></header>
-  <div class="chips" id="cats"></div>
+  <button type="button" class="go x-go"></button>
 </div></dialog>
 
 <dialog id="dFlag" aria-labelledby="tFlag"><div class="sheet">
   <header><h2 id="tFlag" tabindex="-1" autofocus>条件</h2><button type="button" class="x">閉じる</button></header>
   <div id="flags"></div>
-  <button type="button" class="wide x-go"></button>
+  <button type="button" class="go x-go"></button>
 </div></dialog>
 
 <dialog id="dShop" aria-labelledby="tShop"><div class="sheet" id="shop"></div></dialog>
@@ -214,6 +205,10 @@ const CATS = [
   ['和食', /日本料理|和食|寿司|鮨|懐石|とんかつ|定食|焼き鳥|焼鳥|鶏料理|郷土|魚介|おでん|たこ焼|うなぎ|おばんざい|しゃぶ|すき焼|うどん|蕎麦|そば|割烹/],
 ];
 const ORDER = ['和食', '中華', 'イタリアン', 'フレンチ', 'ラーメン', '焼肉・ステーキ', '居酒屋・バー', 'カフェ', 'パン・スイーツ', 'カレー・アジア', '韓国', 'メキシコ・中南米', '洋食・各国', 'その他', '食材・買い物', '飲食以外'];
+/* ジャンルの色：おすすめのカードと、店の画面の地色 */
+const TONE = { '和食': '#d5dbd9', '中華': '#e8cdbd', 'イタリアン': '#d3dac6', 'フレンチ': '#e2cfd0', 'ラーメン': '#ead9ae', '焼肉・ステーキ': '#dfc3b4', '居酒屋・バー': '#d3d2dd', 'カフェ': '#dccdb9',
+  'パン・スイーツ': '#efd7cb', 'カレー・アジア': '#e9cfa5', '韓国': '#c9d9d8', 'メキシコ・中南米': '#dbdcb4', '洋食・各国': '#e2d5bd' };
+const tone = p => TONE[p._c] || '#ddd8cb';
 const NOT_MEAL = ['食材・買い物', '飲食以外'];
 // 種類が「レストラン」など大まかなときは、店名から推測する
 const catOf = p => { const c = (p.type && CATS.find(c => c[1].test(p.type))) || CATS.find(c => !NOT_MEAL.includes(c[0]) && c[1].test(p.name)); return c ? c[0] : (p.id.startsWith('pt_') || /^〒/.test(p.name) ? '飲食以外' : 'その他'); };
@@ -222,7 +217,7 @@ const FLAGS = [['ふたりの記録', [['fav', 'お気に入り'], ['todo', 'ま
 const TAGS = ['静か', 'にぎやか', 'おしゃれ', '隠れ家', '眺めがいい', 'デート', '記念日', '友人と', 'ひとりで', '子連れ', 'カウンター', '個室'];
 const tagsOf = p => String(p.tags || '').split(',').filter(Boolean);
 const KMS = [0.5, 1, 2, 3, 5, 10, 20];
-const S = { where: 'all', km: 3, cat: '', sort: 'rating', flags: {}, tags: [], by: '', spot: null, recent: [] };
+const S = { where: 'all', km: 3, cat: '', sort: 'trust', flags: {}, tags: [], by: '', spot: null, recent: [] };
 const KEEP = ['where', 'km', 'cat', 'sort', 'spot', 'recent'];
 try { const v = JSON.parse(localStorage.getItem('yori') || '{}'); KEEP.forEach(k => { if (k in v) S[k] = v[k]; }); } catch (e) {}
 if (S.where === 'station' && !S.spot) S.where = 'all';
@@ -309,20 +304,24 @@ const spotName = s => s.name + '駅';
 function render() {
   const b = base(), n = {}, ready = S.where === 'all' || origin;
   b.forEach(p => { n[p._c] = (n[p._c] || 0) + 1; });
-  const list = b.filter(p => S.cat ? p._c === S.cat : !NOT_MEAL.includes(p._c)).sort(SORT[S.sort === 'near' && (!origin || S.where === 'all') ? 'rating' : S.sort]);
+  const list = b.filter(p => S.cat ? p._c === S.cat : !NOT_MEAL.includes(p._c)).sort(SORT[S.sort === 'near' && (!origin || S.where === 'all') ? 'trust' : S.sort]);
 
-  // 下のバー
-  const on = Object.values(S.flags).filter(Boolean).length + (S.by ? 1 : 0) + S.tags.length;
-  $('placeBtn').textContent = S.where === 'all' ? '場所を選ぶ' : (S.where === 'here' ? '現在地' : spotName(S.spot)) + '・' + kmName(S.km);
-  $('catBtn').textContent = S.cat || 'ジャンル'; $('catBtn').classList.toggle('set', !!S.cat);
-  $('flagBtn').textContent = on ? '条件 ' + on : '条件'; $('flagBtn').classList.toggle('set', on > 0);
+  // 場所と距離の枠、条件
+  const on = Object.values(S.flags).filter(Boolean).length + (S.by ? 1 : 0) + S.tags.length, all = S.where === 'all';
+  $('placeBtn').firstElementChild.textContent = all ? '場所を選ぶ' : S.where === 'here' ? '今いる場所' : spotName(S.spot);
+  $('hereBtn').hidden = !all; $('kmPick').hidden = all; $('kmNow').textContent = kmName(S.km); $('kmSel').value = S.km;
+  $('flagBtn').firstElementChild.textContent = on ? '条件 ' + on : '条件';
 
   // シートの中身
   chips($('where'), [['here', '今いる場所', S.where === 'here'],
     ...S.recent.map((s, i) => ['r' + i, spotName(s), S.where === 'station' && S.spot && S.spot.lat === s.lat && S.spot.lng === s.lng]), ['all', 'すべての場所', S.where === 'all']]);
   chips($('km'), KMS.map(k => [k, kmName(k), S.km === k]));
   $('kmBox').hidden = S.where === 'all';
-  chips($('cats'), [['', 'すべて', !S.cat, b.filter(p => !NOT_MEAL.includes(p._c)).length], ...ORDER.filter(c => n[c] || c === S.cat).map(c => [c, c, S.cat === c, n[c] || 0])]);
+  const had = $('rail').contains(document.activeElement) ? document.activeElement.dataset.v : null, rx = $('rail').scrollLeft;
+  $('rail').hidden = !ready || !P.length;
+  $('rail').innerHTML = ['', ...ORDER.filter(c => n[c] || c === S.cat)].map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${S.cat === v}">${esc(v || 'すべて')}</button>`).join('');
+  $('rail').scrollLeft = rx;
+  if (had !== null) { const b = [...$('rail').children].find(x => x.dataset.v === had); if (b) b.focus({ preventScroll: true }); }
   const people = [...new Set(P.map(p => p.by).filter(Boolean))];
   const used = TAGS.filter(t => P.some(p => tagsOf(p).includes(t)));
   const groups = [...(used.length ? [['雰囲気', used.map(t => ['tag:' + t, t, S.tags.includes(t)])]] : []), ...FLAGS.map(([t, f]) => [t, f.map(([k, x]) => [k, x, S.flags[k]])]),
@@ -332,7 +331,8 @@ function render() {
   document.querySelectorAll('.x-go').forEach(x => { x.textContent = asking ? '調べています…' : list.length ? list.length + '軒を見る' : ready ? '合う店がありません' : '場所を選んでください'; x.disabled = asking || !list.length; });
 
   $('sort').querySelector('[value=near]').disabled = !origin || S.where === 'all';
-  $('sort').value = $('sort').querySelector(`[value=${S.sort}]`).disabled ? 'rating' : S.sort;
+  $('sort').value = $('sort').querySelector(`[value=${S.sort}]`).disabled ? 'trust' : S.sort;
+  $('sortNow').textContent = $('sort').selectedOptions[0].textContent;
 
   suggest(list);
   $('bar').hidden = !ready;
@@ -344,7 +344,7 @@ function render() {
 /* 0軒のときは、次にできることをボタンで出す */
 function nothing(on) {
   const wider = S.where !== 'all' && KMS.find(k => k > S.km);
-  return `<li class="empty">条件に合うお店がありません<div class="go">${wider ? `<button type="button" data-fix="km" data-v="${wider}">${kmName(wider)}に広げる</button>` : ''}${S.cat ? '<button type="button" class="sub" data-fix="cat">ジャンルを外す</button>' : ''}${on ? '<button type="button" class="sub" data-fix="flags">条件を外す</button>' : ''}</div></li>`;
+  return `<li class="empty">条件に合うお店がありません<div class="fix">${wider ? `<button type="button" class="chip" data-fix="km" data-v="${wider}">${kmName(wider)}に広げる</button>` : ''}${S.cat ? '<button type="button" class="chip" data-fix="cat">ジャンルを外す</button>' : ''}${on ? '<button type="button" class="chip" data-fix="flags">条件を外す</button>' : ''}</div></li>`;
 }
 
 /* 写真と「強み」：見る店のぶんだけ取りに行き、開いている間だけ覚えておく */
@@ -408,51 +408,58 @@ async function delPic(p, b) {
 /* よそのサイトで雰囲気を見る：店名と市区町村で検索した画面を開く */
 const words = p => { const m = /(?:都|道|府|県)([^\d０-９]*?[市区町村])/.exec(p.addr); return encodeURIComponent(p.name + (m ? ' ' + m[1] : '')); };
 const picUrl = p => 'https://www.google.com/search?udm=2&q=' + words(p);
-const peek = p => `<h3>雰囲気を見る</h3><div class="peek"><a href="${esc(picUrl(p))}">写真</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(p.name)}">Instagram</a><a href="https://tabelog.com/rstLst/?sk=${encodeURIComponent(p.name)}">食べログ</a></div>`;
+// Instagram の検索ページは、iPhone だとアプリが開くだけになるので、Google で店のアカウントを探す
+const instaUrl = p => 'https://www.google.com/search?q=' + words(p) + '%20Instagram';
+const peek = p => `<div class="links"><a href="${esc(picUrl(p))}">写真</a><a href="${esc(instaUrl(p))}">Instagram</a><a href="https://tabelog.com/rstLst/?sk=${encodeURIComponent(p.name)}">食べログ</a></div>`;
 
-/* 次は、ここ：まだ行っていない → 点数と口コミ数、の順に候補を並べて1軒ずつ出す。場所が決まる前は場所を聞く */
-let turn = 0, drawn = '';
+/* おすすめ：まだ行っていない → 点数と口コミ数、の順に5軒。横にめくれる */
+const town = p => { const m = /[区市町村]([^\d０-９]+)/.exec(p.addr || ''); return m ? m[1].trim().slice(0, 8) : ''; };
+const kindRow = p => `<div class="kind"><span>${esc(p.type || p._c)}</span><span>${esc(town(p))}</span></div>`;
+const dl = a => '<dl>' + a.filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('') + '</dl>';
+const point = p => now(p).rating ? Number(now(p).rating).toFixed(1) : '', voices = p => now(p).cnt ? Number(now(p).cnt).toLocaleString() + '件' : '';
+const home = p => p.lat > 24 && p.lat < 46 && p.lng > 122 && p.lng < 146; // 場所を選ぶ前は、国内の店だけをすすめる
+let drawn = '', five = '';
 function suggest(list) {
-  const el = $('next1');
-  const show = h => { el.hidden = !h; if (h !== drawn) el.innerHTML = drawn = h; };
-  if ($('q').value.trim()) return show('');
-  if (S.where === 'all' || !origin) return show(asking
-    ? '<h2>現在地を調べています…</h2>'
-    : `<h2>どこで食べる？</h2>${trouble ? `<p class="meta">${esc(trouble)}</p>` : ''}<div class="go"><button type="button" data-go="here">今いる場所</button><button type="button" class="sub" data-go="station">駅から</button></div>`);
-  const c = list.filter(p => p.rating && !p.status).sort((a, b) => !!a.visited - !!b.visited || trust(b) - trust(a)).slice(0, 30);
-  if (!c.length) return show('');
-  const p = c[turn % c.length];
-  const l = look(p);
-  const my = pics(p)[0];
-  show(`${my ? `<div class="photo"><img src="${esc(my.src)}" alt="${esc(p.name)}の写真"></div>` : photo(l, p)}<small>次は、ここ</small><h2><button type="button" data-shop="${esc(p.id)}">${esc(p.name)}</button></h2><p class="meta">${facts(p)}</p>${p._s.t ? `<p class="${p._s.warn ? 'warn' : ''}">${status(p)}</p>` : ''}${l.text ? `<p class="say">${esc(l.text)}</p><p class="src">${esc(l.note)}　Google Maps${/^https:/.test(l.more) ? `　<a href="${esc(l.more)}">口コミを読む</a>` : ''}</p>` : ''}
-    <div class="go"><a href="${esc(mapUrl(p))}">地図で開く</a><a class="sub" href="${esc(picUrl(p))}">写真</a>${c.length > 1 ? '<button type="button" class="sub" data-go="other">ほかの店</button>' : ''}</div>`);
+  const el = $('next1'), tell = S.where === 'here' && asking ? '現在地を調べています…' : trouble;
+  const c = $('q').value.trim() ? [] : list.filter(p => p.rating && !p.status && (S.where !== 'all' || home(p))).sort((a, b) => !!a.visited - !!b.visited || trust(b) - trust(a)).slice(0, 5);
+  const h = (tell ? `<p class="tell" role="status">${esc(tell)}</p>` : '') + (c.length ? `<div class="labs">${c.map(p => {
+    const my = pics(p)[0];
+    return `<article class="lab" style="--t:${tone(p)}">${my ? `<img src="${esc(my.src)}" alt="${esc(p.name)}の写真">` : ''}<div class="up">${kindRow(p)}<h2>${esc(p.name)}</h2></div>${dl([['点数', point(p)], p._d === null ? ['口コミ', voices(p)] : ['距離', kmText(p._d)], ['予算', p.price]])}<button type="button" class="go" data-shop="${esc(p.id)}" aria-label="${esc(p.name)}を詳しく見る"><span>詳しく見る</span><span aria-hidden="true">→</span></button></article>`;
+  }).join('')}</div>${c.length > 1 ? `<div class="dash" aria-hidden="true">${c.map(() => '<i></i>').join('')}</div>` : ''}` : '');
+  el.hidden = !h;
+  if (h === drawn) return;
+  const ids = c.map(p => p.id).join(), x = ids === five && el.querySelector('.labs') ? el.querySelector('.labs').scrollLeft : 0;
+  el.innerHTML = drawn = h; five = ids;
+  if (c.length) { el.querySelector('.labs').scrollLeft = x; dash(); }
+}
+function dash() {
+  const x = $('next1').querySelector('.labs'); if (!x) return;
+  const w = x.firstElementChild.offsetWidth + 12, d = $('next1').querySelectorAll('.dash i'), end = x.scrollLeft + x.clientWidth >= x.scrollWidth - 2;
+  const i = end && x.scrollLeft > 0 ? d.length - 1 : Math.round(x.scrollLeft / w);
+  d.forEach((e, j) => e.classList.toggle('on', i === j));
 }
 const now = p => { const l = looks.get(p.id) || {}; return { rating: l.rating || p.rating, cnt: l.cnt || p.cnt }; };
-const facts = p => [now(p).rating ? Number(now(p).rating).toFixed(1) + (now(p).cnt ? '（' + Number(now(p).cnt).toLocaleString() + '件）' : '') : '', p.type || p._c, p.price, p._d === null ? '' : kmText(p._d)].filter(Boolean).map(esc).join('・');
 const status = p => { const s = p._s; return (s.k === 'open' ? '<span class="dot"></span>' : '') + s.t + (s.d ? '　' + s.d : ''); };
 const mapUrl = p => 'https://www.google.com/maps/search/?api=1&query=' + (p.id.startsWith('pt_') ? p.lat + ',' + p.lng : encodeURIComponent(p.name) + '&query_place_id=' + encodeURIComponent(p.id));
 
 function card(p) {
-  const s = p._s;
-  return `<li><button type="button" class="shop" data-shop="${esc(p.id)}"><span>
-    <span class="name">${esc(p.name)}</span>
-    <span class="meta cut">${[p.fav ? 'お気に入り' : '', p.visited ? '行った' : '', p._d === null ? '' : kmText(p._d), p.type || p._c, p.price].filter(Boolean).map(esc).join('・')}</span>
-    ${p.tags ? `<span class="meta cut">${esc(tagsOf(p).join('・'))}</span>` : ''}
-    ${s.t ? `<span class="meta${s.warn ? ' warn' : ''}">${status(p)}</span>` : ''}</span>
-    <span class="score">${p.rating ? Number(p.rating).toFixed(1) : '–'}</span></button></li>`;
+  const s = p._s, far = p._d === null ? '' : `<span>${kmText(p._d)}</span>`, my = [p.fav && 'お気に入り', p.visited && '行った', ...tagsOf(p)].filter(Boolean);
+  return `<li><button type="button" class="shop" data-shop="${esc(p.id)}"><span class="name">${esc(p.name)}</span><span class="score">${p.rating ? Number(p.rating).toFixed(1) : '–'}</span>
+    <span class="meta cols${far ? '' : ' two'}"><span>${esc(p.type || p._c)}</span>${far}<span>${esc(p.price || '')}</span></span>
+    ${my.length ? `<span class="meta mine">${esc(my.join('・'))}</span>` : ''}${s.t ? `<span class="meta${s.warn ? ' warn' : ''}">${status(p)}</span>` : ''}</button></li>`;
 }
-const info = p => { const s = p._s; return `<p class="meta">${facts(p)}</p>${s.t ? `<p class="${s.warn ? 'warn' : ''}">${status(p)}</p>` : ''}${s.pct === undefined ? '' : `<div class="track" role="img" aria-label="営業時間の${s.pct}%が経過"><i style="width:${s.pct}%"></i></div>`}`; };
+const info = p => { const s = p._s; return `<div class="spec" style="--t:${tone(p)}">${kindRow(p)}${dl([['点数', point(p)], ['口コミ', voices(p)], ['予算', p.price], ['距離', p._d === null ? '' : kmText(p._d)]])}</div>${s.t ? `<p class="${s.warn ? 'warn' : ''}">${status(p)}</p>` : ''}${s.pct === undefined ? '' : `<div class="track" role="img" aria-label="営業時間の${s.pct}%が経過"><i style="width:${s.pct}%"></i></div>`}`; };
 const weekFull = p => { const w = week({ ...p, ...live(p) }); return w ? '<h3>営業時間</h3>' + w : ''; };
 function detail() {
   const p = P.find(p => p.id === openId); if (!p) return;
   const d = new Date(p.added * 1000);
   $('shop').innerHTML = `<header><h2 id="tShop" tabindex="-1" autofocus>${esc(p.name)}</h2><button type="button" class="x">閉じる</button></header>
     <div class="more"><div id="look">${picBox(p)}</div><div id="info">${info(p)}</div>
-    <div class="go"><a href="${esc(mapUrl(p))}">地図で開く</a>
-    <button type="button" class="chip" data-m="fav" aria-pressed="${!!p.fav}">お気に入り</button>
+    <a class="go" href="${esc(mapUrl(p))}">地図で開く</a>
+    ${peek(p)}
+    <div class="pair"><button type="button" class="chip" data-m="fav" aria-pressed="${!!p.fav}">お気に入り</button>
     <button type="button" class="chip" data-m="visited" aria-pressed="${!!p.visited}">行った</button></div>
     <div id="say">${lookFull(p)}</div>
-    ${peek(p)}
     <h3>ふたりの雰囲気タグ</h3><div class="chips">${TAGS.map(t => `<button type="button" class="chip" data-tag="${t}" aria-pressed="${tagsOf(p).includes(t)}">${t}</button>`).join('')}</div>
     <h3>ふたりの写真</h3><div id="add">${addBox(p)}</div>
     <h3>ふたりのメモ</h3><textarea aria-label="ふたりのメモ" placeholder="入力すると自動で保存" maxlength="1000">${esc(p.memo || '')}</textarea>
@@ -464,13 +471,18 @@ function detail() {
 
 /* ---------- 操作 ---------- */
 const say = t => { $('msg').hidden = !t; $('msg').textContent = t || ''; };
-const again = () => { shown = 60; turn = 0; keep(); render(); };
+const again = () => { shown = 60; keep(); render(); };
 const open = id => { const d = $(id); if (!d.open) { d.showModal(); d.scrollTop = 0; } };
 document.querySelectorAll('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x, .x-go')) d.close(); });
   d.addEventListener('close', () => { if (d.id === 'dShop') { flush(); openId = null; render(); } });
 });
-$('dock').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.open); });
+$('placeBtn').addEventListener('click', () => open('dPlace'));
+$('flagBtn').addEventListener('click', () => open('dFlag'));
+$('hereBtn').addEventListener('click', () => { locate(); render(); $('placeBtn').focus({ preventScroll: true }); });
+$('kmSel').innerHTML = KMS.map(k => `<option value="${k}">${kmName(k)}</option>`).join('');
+$('kmSel').addEventListener('change', e => { S.km = Number(e.target.value); again(); });
+$('next1').addEventListener('scroll', dash, true); addEventListener('resize', dash);
 document.querySelectorAll('.x-go').forEach(b => b.addEventListener('click', () => scrollTo(0, 0)));
 $('qBtn').addEventListener('click', () => {
   const h = $('q').hidden = !$('q').hidden; $('qBtn').setAttribute('aria-expanded', !h);
@@ -480,7 +492,7 @@ $('q').addEventListener('input', again);
 $('sort').addEventListener('change', e => { S.sort = e.target.value; again(); });
 $('next').addEventListener('click', () => { shown += 60; render(); });
 const onChip = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); again(); } });
-onChip('cats', v => { S.cat = v; $('dCat').close(); scrollTo(0, 0); });
+onChip('rail', v => { S.cat = v; const y = $('next1').parentElement.offsetTop + $('rail').previousElementSibling.offsetHeight + 8; if (scrollY > y) scrollTo(0, y); });
 onChip('km', v => { S.km = Number(v); });
 onChip('flags', v => {
   if (v.startsWith('tag:')) { const t = v.slice(4); S.tags = S.tags.includes(t) ? S.tags.filter(x => x !== t) : [...S.tags, t]; return; }
@@ -494,12 +506,6 @@ onChip('where', v => {
   if (v === 'here') return locate();
   if (v === 'all') { S.where = 'all'; origin = null; return; }
   $('st').value = ''; useSpot(S.recent[Number(v.slice(1))]);
-});
-$('next1').addEventListener('click', e => {
-  const b = e.target.closest('[data-go]'); if (!b) return;
-  if (b.dataset.go === 'other') { turn++; render(); $('next1').querySelector('[data-go]').focus({ preventScroll: true }); }
-  if (b.dataset.go === 'here') { locate(); render(); }
-  if (b.dataset.go === 'station') { open('dPlace'); $('st').focus(); }
 });
 document.querySelector('main').addEventListener('click', e => {
   const b = e.target.closest('[data-shop]'), f = e.target.closest('[data-fix]');
@@ -526,7 +532,7 @@ function locate() {
 function useSpot(s) {
   ask++; asking = false; trouble = '';
   S.where = 'station'; S.spot = origin = { name: s.name, pref: s.pref, lat: s.lat, lng: s.lng };
-  S.recent = [S.spot, ...S.recent.filter(x => x.lat !== s.lat || x.lng !== s.lng)].slice(0, 4);
+  S.recent = [S.spot, ...S.recent.filter(x => x.name !== s.name || x.pref !== s.pref)].slice(0, 4);
   $('nearMsg').textContent = s.name + '駅（' + s.pref + '）からの直線距離'; again();
 }
 let picks = [];
@@ -596,7 +602,7 @@ function take(json) {
 }
 $('refresh').addEventListener('click', async () => {
   if (busy) return; busy = true; flush();
-  const b = $('refresh'); b.disabled = true; b.textContent = '更新中…'; turn = 0;
+  const b = $('refresh'); b.disabled = true; b.textContent = '更新中…';
   try {
     say('Googleマップのリストを確認しています…');
     const r = await call('refreshList');
